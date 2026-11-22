@@ -2,8 +2,12 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700&display=swap"><link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Hallmark · v2.0.0 · redesign: full · shape: app screen · scope: app · genre: editorial · theme: brand (Primal Field Guide, Earth and ember) · signature: the week planner, every routine stamped with its start time and free time drawn as open slots · built: the project */
-/* critique: green on green read as one signal; the week now separates action (ember), selection (sand), today (ember) and time (bold numerals), and the planner leads with when, not what was missed */
+/* Hallmark · v2.0.0 · redesign: full · shape: app screen · scope: app · genre: editorial · theme: brand (Raw Primal, the owner's moodboard: Forest #0B2E1B, Nature #2F6B3A, Sage #A8C8A0, Cream #F7F3E8, Honey #D9A441, Sun #E66B2E, Berry #A3162A, Meat #6B0F1A) · signature: the week planner, seven days in one aligned grid under a forest-and-dusk masthead · built: the project */
+/* critique: every route wore a painted banner and the week was a mosaic of solid colour; now one emphasis per view, cream work surfaces, forest framing, sage selection and honey only where the eye should land */
+/* Hallmark · dropped pFilt, pFP, pSrc, rcatLabel · the Products Filters panel became the type index (wide) and chooser (narrow); the routine group label became the active-filter line rSum */
+/* Hallmark · dropped #rSearch · not dropped in fact: the same routine search field, now named "rsearch" with autocomplete off (Web Interface Guidelines: inputs carry a name), so the before record no longer matches it */
+/* Hallmark · reworded "wifi off, phone away from the bed" to the item due at render time · the Day's due-now heading names whatever is due when the page renders; that item is still in the timeline */
+/* finish-review: subagent · fix · 8 findings · 8 resolved (dark count badges, 320 title break, topic link names, Find chip row, one Hub component, no cards in cards, phone chrome, key leftovers in Guide copy) · gap: the seven-day grid is for wide screens; 768 and below keep the date selector and the selected day's agenda, as the brief asks */
 /* waive 24b: the 4px spacing scale is reported, not rebuilt; this file predates it and a re-space of every rule would move every tested position */
 /* Layout: olive rail for six sections (bottom bar on phones). Each view is a working list built from the shared
    components below: chip, btn, badge, status, card, tick, sheet. Tokens follow the Primal type and colour boards. */
@@ -1182,46 +1186,46 @@ html[data-dir="prev"]::view-transition-new(tl), html[data-dir="prev"]::view-tran
 @media (max-width: 620px) and (max-height: 700px) { .view, #v-week, #v-today { gap: 12px; } } /* short phones: the day comes first */
 /* Products shelf on phones: one row that scrolls sideways, so the first product stays in view */
 @media (max-width: 560px) { .pshelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -16px; padding: 2px 16px; gap: 8px; } .pshelf::-webkit-scrollbar { display: none; } .pshelf-i { flex: 0 0 176px; scroll-snap-align: start; min-height: 56px; grid-template-columns: 36px minmax(0, 1fr); } .pshelf-i img { width: 36px; height: 36px; } .pshelf-i b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } }
-/* ══ Earth and ember (Nov 2026, the owner's choice): bone paper, bark ink, ember for the one action and today, river blue for gym,
-   moss only for routine minutes. Three signals that never share a colour: action (ember), selection (sand, ink), today (ember ring).
-   This block is the palette; everything above reads these tokens. ══ */
+/* ══ The palette (Raw Primal, Nov 2026, the owner's moodboard; it replaced Earth and ember). Three signals that never share a colour:
+   action (forest fill, cream in dark), selection (sage with forest text), today (honey with forest text). Nature green is links, focus and
+   routine minutes; slate blue is gym; berry is deleting and what does not fit. This block is the palette; everything above reads it. ══ */
 :root {
-  --bg: #F6F1E7; --surface: #FFFBF5; --sunk: #E9E0D1; --paper: #F1E9DB; --hair: #D9CCB8; --line: #D9CCB8; --line-2: #8B7864;
-  --ink: #2A1F18; --ink-2: #57473A; --ink-3: #66574A;
-  --accent: #A8441B; --on-accent: #FFF9F1; --accent-soft: #F6E3D3; --accent-ink: #7A2F10;
-  --primary: var(--accent); --on-primary: var(--on-accent); --sel: #E6D8C3; --on-sel: #2A1F18;
-  --ochre: #8A5A12; --link: #9C3D16; --focus: #9C3D16; --today: #A8441B; --on-today: #FFF9F1;
-  --clay: #9B2F22; --clay-soft: #F5DDD6; --clay-ink: #84271C; --gold: #C08A2E; --gold-soft: #F4E6C8; --gold-ink: #6B4F14;
-  --sage-soft: #E5E8D6; --sage-ink: #3E5528;
-  --rail: #2A1F18; --rail-ink: #F6EEE2; --rail-dim: #CDBDA8; --rail-active: #F1E2CC; --rail-on: #2A1F18;
-  --rt: #5F7F35; --gym: #2F6CA3;
-  --k-fascia: #8A5A2B; --k-myo: #B0821F; --k-face: #B5604A; --k-tape: #857560; --k-breath: #2F7A82; --k-lymph: #66843A; --k-sprint: #B23A2A; --k-posture: #536A86; --k-nervous: #7A5486; --k-gym: #4A4F49; --k-gym-dark: #A9AEA6;
-  --on-band: #F8F3E5; --on-band-2: #E6E1D2; --band-dark-bg: #1F2C22; --band-dark: #0F1610; --rail-2: #3A2C22; --shadow-ink: #000;
-  --shade: rgba(42, 31, 24, .32); --shade-soft: rgba(42, 31, 24, .08); --scrim-c: rgba(26, 19, 14, .52); --rail-line: rgba(246, 238, 226, .16);
+  --bg: #F7F3E8; --surface: #FFFDF7; --sunk: #ECE6D3; --paper: #F2EDDE; --hair: #DCD4BF; --line: #DCD4BF; --line-2: #76786A;
+  --ink: #0B2E1B; --ink-2: #2E4A39; --ink-3: #4A5F51;
+  --accent: #0B2E1B; --on-accent: #F7F3E8; --accent-soft: #E1EBDA; --accent-ink: #1F4D2B;
+  --primary: var(--accent); --on-primary: var(--on-accent); --sel: #A8C8A0; --on-sel: #0B2E1B;
+  --ochre: #7A5410; --link: #2F6B3A; --focus: #2F6B3A; --today: #D9A441; --on-today: #0B2E1B;
+  --clay: #A3162A; --clay-soft: #F6DEDF; --clay-ink: #8A1222; --gold: #D9A441; --gold-soft: #F6E8C6; --gold-ink: #6A4C0E;
+  --sage-soft: #E1EBDA; --sage-ink: #2F6B3A;
+  --rail: #0B2E1B; --rail-ink: #F7F3E8; --rail-dim: #C2D5BC; --rail-active: #A8C8A0; --rail-on: #0B2E1B;
+  --rt: #2F6B3A; --gym: #3A6788;
+  --k-fascia: #8A5A2B; --k-myo: #9A7015; --k-face: #A84F3A; --k-tape: #7D6E58; --k-breath: #2A7680; --k-lymph: #4E7A33; --k-sprint: #A3162A; --k-posture: #4E6684; --k-nervous: #74507F; --k-gym: #3A6788; --k-gym-dark: #8DB6DA;
+  --on-band: #F7F3E8; --on-band-2: #DCE6D6; --band-dark-bg: #0B2E1B; --band-dark: #061A0F; --rail-2: #134027; --shadow-ink: #000;
+  --shade: rgba(11, 46, 27, .28); --shade-soft: rgba(11, 46, 27, .07); --scrim-c: rgba(6, 26, 15, .55); --rail-line: rgba(247, 243, 232, .16);
   --lift: 0 1px 2px var(--shade-soft), 0 14px 32px -18px var(--shade);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #191512; --surface: #231D18; --sunk: #110E0C; --paper: #1E1915; --hair: #3B312A; --line: #3B312A; --line-2: #7F6F60;
-  --ink: #F4ECE0; --ink-2: #D2C4B2; --ink-3: #B0A190;
-  --accent: #E8834F; --on-accent: #1B130D; --accent-soft: #3A2519; --accent-ink: #F4B892;
-  --primary: var(--accent); --on-primary: var(--on-accent); --sel: #3A2F26; --on-sel: #F4ECE0;
-  --ochre: #DDB065; --link: #F29A6C; --focus: #F29A6C; --today: #E8834F; --on-today: #1B130D;
-  --clay: #E0705E; --clay-soft: #3A1E19; --clay-ink: #F0A497; --gold: #DDB065; --gold-soft: #3A2F1B; --gold-ink: #EBCB8C;
-  --sage-soft: #263023; --sage-ink: #B9CC9A;
-  --rail: #110E0C; --rail-ink: #F6EEE2; --rail-dim: #B9A893; --rail-active: #F1E2CC; --rail-on: #191512;
-  --rt: #8DB25C; --gym: #6E9BD6;
+  --bg: #0C1A12; --surface: #12241A; --sunk: #08120C; --paper: #0F1F16; --hair: #24392B; --line: #24392B; --line-2: #6F8A75;
+  --ink: #F3EFE2; --ink-2: #CFDACB; --ink-3: #A9BBA7;
+  --accent: #F3EFE2; --on-accent: #0B2E1B; --accent-soft: #1C3324; --accent-ink: #CFE3C8;
+  --primary: var(--accent); --on-primary: var(--on-accent); --sel: #A8C8A0; --on-sel: #0B2E1B;
+  --ochre: #E2BE6E; --link: #B8D6AE; --focus: #D9A441; --today: #D9A441; --on-today: #0B2E1B;
+  --clay: #EE7D8B; --clay-soft: #3A1419; --clay-ink: #F4A9B2; --gold: #D9A441; --gold-soft: #33290F; --gold-ink: #EBCB8C;
+  --sage-soft: #1C3324; --sage-ink: #B8D6AE;
+  --rail: #07140D; --rail-ink: #F3EFE2; --rail-dim: #A9BBA7; --rail-active: #A8C8A0; --rail-on: #0B2E1B;
+  --rt: #8FC08A; --gym: #8DB6DA;
   --shade: rgba(0, 0, 0, .7); --shade-soft: rgba(0, 0, 0, .3); --scrim-c: rgba(0, 0, 0, .6);
 } }
 :root[data-theme="dark"] {
-  --bg: #191512; --surface: #231D18; --sunk: #110E0C; --paper: #1E1915; --hair: #3B312A; --line: #3B312A; --line-2: #7F6F60;
-  --ink: #F4ECE0; --ink-2: #D2C4B2; --ink-3: #B0A190;
-  --accent: #E8834F; --on-accent: #1B130D; --accent-soft: #3A2519; --accent-ink: #F4B892;
-  --primary: var(--accent); --on-primary: var(--on-accent); --sel: #3A2F26; --on-sel: #F4ECE0;
-  --ochre: #DDB065; --link: #F29A6C; --focus: #F29A6C; --today: #E8834F; --on-today: #1B130D;
-  --clay: #E0705E; --clay-soft: #3A1E19; --clay-ink: #F0A497; --gold: #DDB065; --gold-soft: #3A2F1B; --gold-ink: #EBCB8C;
-  --sage-soft: #263023; --sage-ink: #B9CC9A;
-  --rail: #110E0C; --rail-ink: #F6EEE2; --rail-dim: #B9A893; --rail-active: #F1E2CC; --rail-on: #191512;
-  --rt: #8DB25C; --gym: #6E9BD6;
+  --bg: #0C1A12; --surface: #12241A; --sunk: #08120C; --paper: #0F1F16; --hair: #24392B; --line: #24392B; --line-2: #6F8A75;
+  --ink: #F3EFE2; --ink-2: #CFDACB; --ink-3: #A9BBA7;
+  --accent: #F3EFE2; --on-accent: #0B2E1B; --accent-soft: #1C3324; --accent-ink: #CFE3C8;
+  --primary: var(--accent); --on-primary: var(--on-accent); --sel: #A8C8A0; --on-sel: #0B2E1B;
+  --ochre: #E2BE6E; --link: #B8D6AE; --focus: #D9A441; --today: #D9A441; --on-today: #0B2E1B;
+  --clay: #EE7D8B; --clay-soft: #3A1419; --clay-ink: #F4A9B2; --gold: #D9A441; --gold-soft: #33290F; --gold-ink: #EBCB8C;
+  --sage-soft: #1C3324; --sage-ink: #B8D6AE;
+  --rail: #07140D; --rail-ink: #F3EFE2; --rail-dim: #A9BBA7; --rail-active: #A8C8A0; --rail-on: #0B2E1B;
+  --rt: #8FC08A; --gym: #8DB6DA;
   --shade: rgba(0, 0, 0, .7); --shade-soft: rgba(0, 0, 0, .3); --scrim-c: rgba(0, 0, 0, .6);
 }
 /* one hue per kind of routine, across the earth spectrum: moss only for lymph, ember kept for actions */
@@ -1231,7 +1235,7 @@ html[data-dir="prev"]::view-transition-new(tl), html[data-dir="prev"]::view-tran
 .seg [aria-pressed="true"], .lens [aria-pressed="true"], .chips .chip[aria-pressed="true"], .tabs [role="tab"][aria-selected="true"], .subnav a[aria-current="page"] { background: var(--sel); color: var(--on-sel); box-shadow: inset 0 0 0 1px var(--line-2); }
 /* today is ember everywhere: the week column, the day strip, the Day title */
 .pcol.now > header .pday span, .pstrip .on b, .pstrip [aria-current="date"] b { background: var(--today); color: var(--on-today); }
-.pcol.now { background: color-mix(in srgb, var(--today) 5%, var(--surface)); box-shadow: inset 0 3px 0 var(--today); }
+.pcol.now { background: none; box-shadow: none; }
 /* ══ Planner-first (Nov 2026): one Week toolbar; the week as paper columns with white routine cards, each stamped with its start time;
    free time drawn as an open slot; Day led by time with quiet checks; the agenda as a printed page. ══ */
 .wtool-week { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -1282,75 +1286,200 @@ html[data-dir="prev"]::view-transition-new(tl), html[data-dir="prev"]::view-tran
   html.print-agenda .ag-page { max-height: none; overflow: visible; border: 0; padding: 0; }
   html.print-agenda .ag-day { break-after: page; } html.print-agenda .ag-day:last-child { break-after: auto; }
 }
-/* ══ Firelit almanac (Nov 2026; the owner: "more colour contrast, maximalised"). Night-bark chrome, bone paper, a mosaic of solid
-   routine cards in saturated earth hues with cream text, ember for the action and today, sun for keys. Set 3 art throughout. ══ */
+/* ══ Raw Primal (Nov 2026, the owner's moodboard): deep forest framing, cream work surfaces, soft sage for selection, honey in small focused
+   accents. Forest text on cream or honey, cream text on forest, dark text on sage; honey and sage never carry small text on cream.
+   One radius family (10px, 6px small, pills only for toggles), flat rows on hairlines, texture off. One emphasis per view:
+   the Week masthead, the Day's due-now card, a topic's chapter plate, the Library and Products indexes. ══ */
 :root {
-  --night: #17110D; --on-night: #F7EEDF; --night-2: #2A1F18; --sun: #F0A030; --on-sun: #1E140C;
-  --accent: #C8400F; --on-accent: #FFF8EE; --today: #C23D0E; --on-today: #FFF8EE; --link: #A6340C; --focus: #A6340C;
-  --gym: #1F62A8; --rt: #4F7A26;
-  --on-cat: #FFF8EE;
-  --k-fascia: #6E3A1A; --k-myo: #8A6200; --k-face: #A8412F; --k-tape: #6B5843; --k-breath: #0F6B74; --k-lymph: #476B1F; --k-sprint: #A8241A; --k-posture: #4A4C8C; --k-nervous: #6F3D82; --k-gym: #1F62A8;
-  --grain: url("assets/field/paper-grain.webp");
+  --forest: #0B2E1B; --nature: #2F6B3A; --sage: #A8C8A0; --cream: #F7F3E8; --honey: #D9A441; --sun: #E66B2E; --berry: #A3162A; --meat: #6B0F1A;
+  --night: var(--forest); --on-night: var(--cream); --night-2: #134027; --on-sun: #0B2E1B; --on-cat: #FFFDF7;
+  --r: 10px; --r-sm: 6px; --grain: none;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --night: #0C0907; --night-2: #241B15; --accent: #FF6A2B; --on-accent: #1A0E06; --today: #FF6A2B; --on-today: #1A0E06; --link: #FF9561; --focus: #FF9561; --gym: #2A6DB5; --grain: url("assets/field/paper-grain-dark.webp"); } }
-:root[data-theme="dark"] { --night: #0C0907; --night-2: #241B15; --accent: #FF6A2B; --on-accent: #1A0E06; --today: #FF6A2B; --on-today: #1A0E06; --link: #FF9561; --focus: #FF9561; --gym: #2A6DB5; --grain: url("assets/field/paper-grain-dark.webp"); }
-[data-kind="fascia"] { --cat: var(--k-fascia); } [data-kind="myo"] { --cat: var(--k-myo); } [data-kind="face"] { --cat: var(--k-face); } [data-kind="tape"] { --cat: var(--k-tape); } [data-kind="breath"] { --cat: var(--k-breath); }
-[data-kind="lymph"] { --cat: var(--k-lymph); } [data-kind="sprint"] { --cat: var(--k-sprint); } [data-kind="posture"] { --cat: var(--k-posture); } [data-kind="nervous"] { --cat: var(--k-nervous); }
-/* paper grain under everything; off when the reader asks for more contrast */
-body { background-image: var(--grain); background-size: 512px; background-blend-mode: multiply; }
-@media (prefers-contrast: more) { body { background-image: none; } }
-/* the week as a mosaic: solid routine cards in their kind's colour, gym in river blue, cream type */
-.pchip, .pchip.gym { background: var(--cat, var(--night-2)); border-color: transparent; color: var(--on-cat); box-shadow: 0 1px 0 var(--shade-soft), inset 0 0 0 1px color-mix(in srgb, var(--on-cat) 10%, transparent); }
-.pchip.gym { background: var(--gym); }
-.pchip b, .pchip small, .pchip small time { color: var(--on-cat); } .pchip small { opacity: .88; }
-.pchip::before { background: color-mix(in srgb, var(--on-cat) 85%, transparent) !important; }
-.pchip .gi, .pchip .gi svg, .pchip .pinm { color: var(--on-cat); stroke: currentColor; }
-.pchip.offt { box-shadow: inset 0 0 0 2px var(--on-cat), 0 0 0 2px var(--cat, var(--gym)); }
-@media (hover: hover) and (pointer: fine) { .pchip:hover { filter: brightness(1.08); } }
-/* day headers: night-bark bands, today in ember */
-.pcol > header { background: var(--night); color: var(--on-night); }
-.pcol > header .pday, .pcol > header .pday b, .pcol > header .pday span, .pcol > header .pfocus, .pcol > header .ptot, .pcol > header .ptl { color: var(--on-night); }
-.pcol > header .pfocus { color: color-mix(in srgb, var(--on-night) 80%, transparent); }
-.pcol.now > header { background: var(--today); } .pcol.now > header :is(.pday, .pday b, .pfocus, .ptot, .ptl) { color: var(--on-today); } .pcol.now > header .pday span { background: var(--on-today); color: var(--today); }
-.pcol.now { box-shadow: none; }
-.pcol > header .badge.gold { background: var(--sun); color: var(--on-sun); }
-/* the toolbar and the strip of days: night pills for the current choice */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --night: #0F2A1B; --night-2: #17402A; } }
+:root[data-theme="dark"] { --night: #0F2A1B; --night-2: #17402A; }
+
+/* browser surfaces carry the palette */
+html { accent-color: var(--nature); }
+::selection { background: var(--sage); color: var(--forest); }
+input, textarea, select { caret-color: var(--link); accent-color: var(--nature); }
+body { background-color: var(--bg); background-image: none; }
+
+/* labels are the body face, a step smaller, sentence case, never tracked capitals */
+.label, .findres h3, .dd h3, .ed h4 { letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.findres h3 { font-size: .8125rem; font-weight: 700; }
+
+/* ── the shell: a forest rail on desktop, a forest top bar and bottom bar on phones ── */
+.rail { background: var(--rail); color: var(--rail-ink); }
+.brand { font: 600 1.5rem/1 var(--serif-word, "Cormorant Garamond", var(--serif)); letter-spacing: .06em; }
+.brand > span { white-space: nowrap; } .rail .brand { font-size: 1.3rem; }
+.brand small { letter-spacing: 0; color: var(--rail-dim); font-size: .75rem; font-weight: 600; }
+.hubzone { display: contents; } #railHubs { display: none; }
+.nav :is(a, button) { color: var(--rail-dim); border-radius: var(--r); }
+.nav :is(a, button):hover { color: var(--rail-ink); background: color-mix(in srgb, var(--rail-ink) 9%, transparent); }
+.nav :is(a, button)[aria-current="page"] { background: var(--rail-active); color: var(--rail-on); font-weight: 700; }
+.rail .findbtn { border-color: color-mix(in srgb, var(--rail-ink) 30%, transparent); color: var(--rail-ink); border-radius: var(--r); }
+.rail-foot { border-top-color: color-mix(in srgb, var(--rail-ink) 16%, transparent); }
+.rail-save button { color: var(--rail-ink); }
+@media (max-width: 999px) {
+  .topbar { margin: -18px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 14px; padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); background: var(--rail); }
+  .topbar .brand { color: var(--rail-ink); }
+  .topbar .findbtn { color: var(--rail-ink); border-color: color-mix(in srgb, var(--rail-ink) 35%, transparent); background: transparent; }
+  .nav :is(a, button)[aria-current="page"] { background: var(--rail-active); color: var(--rail-on); }
+}
+
+/* ── title areas: one compact title, one prominent action; no painted banner off the Week ── */
+.view { gap: 18px; }
+.view-head { gap: 8px 24px; align-items: center; }
+.view-head h1 { font: 400 clamp(2rem, 1.62rem + 1.1vw, 2.625rem)/1.05 var(--serif); color: var(--ink); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.view-head .lede { font-size: .9375rem; line-height: 1.5; color: var(--ink-2); max-width: 64ch; text-wrap: pretty; }
+.view-head.band:not(.band-week):not(.band-nut) { background: none !important; border: 0 !important; padding: 0 !important; min-height: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.view-head.band:not(.band-week):not(.band-nut) :is(h1, .lede) { color: var(--ink); } .view-head.band:not(.band-week):not(.band-nut) .lede { color: var(--ink-2); }
+@media (max-width: 899px) { :is(#v-routines, #v-products, #v-library, #v-guide, #v-compare) .view-head .lede { display: none; } .view-head h1 { font-size: 2rem; } }
+
+/* the Week masthead: the view's one expressive moment, forest into ember dusk */
+.view-head.band-week { min-height: 0; padding: 20px 28px; border: 0; border-radius: var(--r); color: var(--cream);
+  background: linear-gradient(90deg, var(--forest) 0 36%, color-mix(in srgb, var(--forest) 50%, transparent) 60%, transparent 86%), url("assets/field/ember-dusk-1440.webp") right center / cover no-repeat, var(--forest) !important; }
+.view-head.band-week h1 { color: var(--cream); } .view-head.band-week .lede { color: color-mix(in srgb, var(--cream) 86%, var(--forest)); }
+.view-head.band-week .btn.ghost { color: var(--cream); border-color: color-mix(in srgb, var(--cream) 45%, transparent); background: color-mix(in srgb, var(--forest) 45%, transparent); }
+.view-head.band-week :focus-visible { outline-color: var(--honey); }
+@media (max-width: 899px) { .view-head.band-week { padding: 14px 16px; background: linear-gradient(90deg, var(--forest) 0 48%, transparent 92%), url("assets/field/ember-dusk-768.webp") right center / cover no-repeat, var(--forest) !important; } }
+@media (prefers-contrast: more) { .view-head.band-week { background: var(--forest) !important; } }
+/* Nutrition keeps its table photograph as the chapter lead, smaller, and not on phones */
+.view-head.band-nut img { max-height: 180px; object-fit: cover; border-radius: var(--r-sm); }
+@media (max-width: 899px) { .view-head.band-nut img { display: none; } .view-head.band-nut { padding: 0 !important; background: none !important; border: 0 !important; min-height: 0 !important; } }
+
+/* ── controls: one height (44px), one quiet outline at 3:1, selection in sage ── */
+.btn { border-radius: var(--r); }
+.search, .gsel select, .lgsel select, #libSort { min-height: 44px; border: 1px solid var(--line-2); background-color: var(--surface); color: var(--ink); border-radius: var(--r); }
+.search { padding: 0 14px; font: 500 .9375rem var(--sans); }
+.search::placeholder { color: var(--ink-3); }
+.gsel { display: flex; min-width: 0; } .gsel select { padding: 0 34px 0 12px; font: 500 .9375rem var(--sans); max-width: 100%; }
+.toolbar.ftool { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.ftool .search { flex: 1 1 240px; min-width: 0; }
+.hubs.hubctl { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--surface); flex: none; max-width: 100%; }
+.hubctl .hub-l { padding: 0 8px 0 8px; font-size: .8125rem; font-weight: 600; color: var(--ink-2); }
+.hubs.hubctl button { position: relative; flex-direction: row; justify-content: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: var(--r-sm); font-size: .875rem; font-weight: 600; color: var(--ink-2); }
+.hubs.hubctl button::after { content: ""; position: absolute; inset: -2px 0; }
+.hubs.hubctl button:hover { color: var(--ink); background: var(--sunk); }
+.hubs.hubctl button[aria-pressed="true"] { background: var(--sel); color: var(--on-sel); font-weight: 700; }
+.hubctl .li, .hubctl .li svg { width: 16px; height: 16px; }
+@media (max-width: 480px) { .hubctl .li { display: none; } .hubs.hubctl button { padding: 0 10px; } }
+@media (max-width: 760px) { .ftool .search { flex-basis: 100%; } .ftool .gsel { flex: 1 1 120px; } .ftool .gsel select { width: 100%; } }
+.strip:empty, #rStrips:empty { display: none; }
+.fsum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: -4px 0 0; font-size: .875rem; color: var(--ink-2); }
+.fsum:empty { display: none; }
+.linkbtn, .usedin .chip, .chips .chip.plain { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+:is(button, a, summary, input, select, label) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sheet, .findres, .rdr, .rd-text, .rd-toc, .overlay, .ag-page { overscroll-behavior: contain; }
+:is(h1, h2, h3) { text-wrap: balance; }
+:is(.lgroup, .drg, .cat, .tblock, section)[id] { scroll-margin-top: 16px; }
+.indocs li { max-width: 100%; min-width: 0; }
+/* 1. counts inside a sage selection read in forest on cream, in both themes */
+:is(.lindex button, .tabs [role="tab"], .chips .chip, .seg button, .subnav :is(a, button))[aria-pressed="true"] :is(.badge, b),
+.tabs [role="tab"][aria-selected="true"] .badge, .lindex button[aria-pressed="true"] b { background: var(--cream); color: var(--forest); }
+.lindex button[aria-pressed="true"] b { border-radius: 999px; padding: 0 7px; }
+/* 2. a narrow screen moves the title's action under it rather than breaking the title inside a word */
+.view-head > div:first-child { flex: 1 1 10rem; }
+@media (max-width: 360px) { .view .view-head.view-head:not(.band-week) { grid-template-columns: minmax(0, 1fr); } .view .view-head:not(.band-week) > * { grid-column: 1; grid-row: auto; } .view .view-head:not(.band-week) .head-side { justify-content: flex-start; } }
+/* 3. names in the topic side rail wrap in full */
+.rside .linkbtn, .rside a { white-space: normal; overflow: visible; text-overflow: clip; }
+/* 4. Find's type chips keep their own row above the scrolling results */
+.findpanel > .chips, #fFilt { flex: none; flex-wrap: nowrap; overflow-x: auto; padding: 8px 14px; gap: 6px; }
+/* 5. the Hub control is the same component in More, full width there */
+.sheet .hubctl .hub-l { display: none; } .sheet .hubs.hubctl { display: flex; width: 100%; } .sheet .hubs.hubctl button { flex: 1; }
+/* 6. no cards inside cards: the topic body and the food groups are open paper; their items keep the hairlines */
+.sbody.sbox.sbox, .fgroup.sbox.sbox, .fgroup { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; }
+/* 7. phone chrome: the lens scrolls instead of squeezing, More's rows read left, its segment fills the row, the More tab has no box */
+@media (max-width: 420px) { .wtool .lens { display: flex; overflow-x: auto; } .wtool .lens button { flex: none; } }
+.sheet .seg { display: flex; width: 100%; } .sheet .seg button { flex: 1; justify-content: center; }
+.nav button.more { border: 0; background: transparent; box-shadow: none; padding-inline: 2px; } .indocs .linkbtn { white-space: normal; text-align: left; overflow: visible; }
+
+/* ── lists: flat rows on hairlines, name first, figures aligned ── */
+.drs, .cat, .drg ul { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r); box-shadow: none; }
+.cat { padding: 4px 14px 6px; } .cat-head { padding: 12px 0 10px; }
+.cat-head h2 { font: 400 1.625rem/1.1 var(--serif); }
+.rt + .rt { border-top: 1px solid var(--hair); }
+.rt > summary { grid-template-columns: 52px minmax(0, 1fr) 10rem 7rem auto 28px; gap: 0 14px; min-height: 64px; padding: 8px 2px; }
+.rt-pic { width: 52px; height: 40px; display: grid; place-items: center; overflow: hidden; border-radius: var(--r-sm); background: var(--paper); border: 1px solid var(--hair); }
+.rt-pic .pic { width: 100%; height: 100%; padding: 2px; border: 0; background: none; }
+.rt-pic.none .cdot { width: 10px; height: 10px; }
+.rt-main h3 { font: 600 1rem/1.3 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
+.rt-main p { font-size: .8125rem; line-height: 1.4; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-main p:empty { display: none; }
+.rt-dur, .rt-plan { font-size: .875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-plan.on { color: var(--ink); font-weight: 600; }
+.rt > summary .star { margin: 0; }
+@media (max-width: 760px) {
+  .rt > summary { grid-template-columns: 44px minmax(0, 1fr) auto 24px; gap: 2px 10px; min-height: 60px; }
+  .rt-pic { width: 44px; height: 36px; grid-row: span 2; }
+  .rt-main { grid-column: 2; grid-row: 1; } .rt-main p { display: none; }
+  .rt-dur { grid-column: 2; grid-row: 2; } .rt-plan { grid-column: 3 / 5; grid-row: 2; justify-self: end; }
+  .rt > summary .star { grid-column: 3; grid-row: 1; width: 40px; height: 40px; } .rt > summary .caret { grid-column: 4; grid-row: 1; }
+}
+.dr-fact { font-variant-numeric: tabular-nums; color: var(--ink); min-width: 5.5rem; text-align: right; }
+/* Products: the type index beside the results on wide screens, a chooser in the filter row below 1100px */
+.plib { display: block; }
+@media (min-width: 1100px) { .plib { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 28px; align-items: start; } .plib .lindex { display: flex; } .gsel.lgsel, .lbar .lgsel { display: none; } }
+.plist { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lindex button { border-radius: var(--r-sm); }
+.lindex img.ic { width: 28px; height: 28px; }
+
+/* ── the Week: light surfaces, quiet dates, small category cues with text ── */
+.planner { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r); box-shadow: none; }
+.pcol > header { background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--hair); }
+.pcol > header :is(.pday, .pday b, .ptot, .ptl) { color: var(--ink); } .pcol > header .pfocus { color: var(--ink-2); }
+.pcol > header .pday b { font: 400 1.5rem/1 var(--serif); }
+.pcol > header .pday span { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pcol.now { background: none; box-shadow: none; }
+.pcol.now > header .pday span { background: var(--honey); color: var(--forest); border-radius: 999px; padding: 1px 8px; font-weight: 700; }
+.pcol.sel > header { background: color-mix(in srgb, var(--sage) 38%, var(--surface)); }
+.pcell, .pcol.now .pcell { background: var(--paper); }
+.pchip, .pchip.gym { background: var(--surface); color: var(--ink); border: 1px solid var(--hair); box-shadow: none; }
+.pchip b { color: var(--ink); } .pchip small { color: var(--ink-2); opacity: 1; } .pchip small time { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.pchip::before { background: var(--cat, var(--ink-3)) !important; }
+.pchip.gym::before { background: var(--gym) !important; }
+.pchip .gi, .pchip .gi svg { color: var(--gym); stroke: currentColor; } .pchip .pinm { color: var(--ink-2); }
+.pchip.offt { border-style: dashed; border-color: var(--line-2); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) { .pchip:hover { border-color: var(--line-2); filter: none; background: var(--surface); } }
+.pcol > header .badge.gold { background: var(--gold-soft); color: var(--gold-ink); }
+.pstrip [aria-current="date"], .pstrip .on { background: var(--sel); color: var(--on-sel); }
+.pstrip [aria-current="date"] *, .pstrip .on * { color: var(--on-sel); }
 .wsum .wst b { color: var(--ink); }
-.pstrip [aria-current="date"], .pstrip .on { background: var(--night); color: var(--on-night); }
-.pstrip [aria-current="date"] *, .pstrip .on * { color: var(--on-night); }
-/* Day: the focal card in night bark with an ember action */
-#v-today .focal:not(.fin) { background: var(--night); border-color: var(--night); color: var(--on-night); }
-#v-today .focal:not(.fin) :is(h2, .fc-meta, .fc-meta span, .fc-foot, .ost) { color: var(--on-night); }
-#v-today .focal:not(.fin) .fc-rel { color: var(--sun); }
-#v-today .focal:not(.fin) .btn.ghost { color: var(--on-night); border-color: color-mix(in srgb, var(--on-night) 45%, transparent); background: transparent; }
-#v-today .focal:not(.fin) .linkbtn { color: var(--sun); }
-#v-today .focal:not(.fin) .fc-foot { border-top-color: color-mix(in srgb, var(--on-night) 20%, transparent); }
-.tblock > header time { color: var(--accent); }
-/* the Week banner is the ember dusk */
-.view-head.band-week { background-color: var(--night); background-image: url("assets/field/ember-dusk-1440.webp"); border-color: var(--night); }
-@media (max-width: 1100px) { .view-head.band-week { background-image: url("assets/field/ember-dusk-768.webp"); } }
-/* topic chapter plates, title on the clear left */
+
+/* ── the Day: the due-now card is the one emphasis, forest with a warm fade toward its action ── */
+#v-today .focal:not(.fin) { background: radial-gradient(130% 160% at 100% 0%, color-mix(in srgb, var(--honey) 20%, transparent), transparent 58%), var(--night); border-color: var(--night); color: var(--cream); }
+#v-today .focal:not(.fin) :is(h2, .fc-meta, .fc-meta span, .fc-foot, .ost) { color: var(--cream); }
+#v-today .focal:not(.fin) .btn:not(.ghost) { background: var(--honey); color: var(--forest); border-color: var(--honey); }
+#v-today .focal:not(.fin) .btn.ghost { color: var(--cream); border-color: color-mix(in srgb, var(--cream) 45%, transparent); background: transparent; }
+#v-today .focal:not(.fin) :is(.fc-rel, .linkbtn) { color: var(--honey); }
+#v-today .focal:not(.fin) .fc-foot { border-top-color: color-mix(in srgb, var(--cream) 20%, transparent); }
+#v-today .focal:not(.fin) :focus-visible { outline-color: var(--honey); }
+@media (prefers-contrast: more) { #v-today .focal:not(.fin) { background: var(--night); } }
+.tblock > header time { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ── dialogs and sheets float; everything else is flat paper ── */
+.findpanel, .sheet { border-radius: var(--r); }
+.findres button:hover, .findres button:focus-visible { background: color-mix(in srgb, var(--sage) 30%, var(--surface)); }
+.toast { border-radius: var(--r); }
+.view-head::after { content: none !important; background-image: none !important; }
+/* selection is sage with forest text in both themes, on every switch: lens, tabs, segments, view switches (links or buttons) */
+.lens button[aria-pressed="true"], .subnav :is(a, button)[aria-current="page"], .tabs [role="tab"][aria-selected="true"], .seg button[aria-pressed="true"], .chips .chip[aria-pressed="true"], .lindex button[aria-pressed="true"] { background: var(--sel); color: var(--on-sel); box-shadow: none; font-weight: 700; }
+.lens button[aria-pressed="true"] :is(b, small), .tabs [role="tab"][aria-selected="true"] .badge { color: var(--on-sel); }
+.gsel select { padding-right: 26px; }
+/* a topic's chapter plate: the Library's one expressive moment, behind the title on wide screens, the title on the clear left */
 .md-plate[data-plate="move"] { --plate: url("assets/field/plate-move-1440.webp"); --plate-d: url("assets/field/plate-move-dark-1440.webp"); }
 .md-plate[data-plate="sleep"] { --plate: url("assets/field/plate-sleep-1440.webp"); --plate-d: url("assets/field/plate-sleep-dark-1440.webp"); }
 .md-plate[data-plate="energy"] { --plate: url("assets/field/plate-energy-1440.webp"); --plate-d: url("assets/field/plate-energy-dark-1440.webp"); }
 .md-plate[data-plate="env"] { --plate: url("assets/field/plate-env-1440.webp"); --plate-d: url("assets/field/plate-env-dark-1440.webp"); }
 .md-plate[data-plate="ref"] { --plate: url("assets/field/plate-ref-1440.webp"); --plate-d: url("assets/field/plate-ref-dark-1440.webp"); }
-@media (min-width: 900px) { .md-plate { min-height: 220px; padding: 28px 28px 24px; border-radius: var(--r); border: 1px solid var(--hair); background: linear-gradient(90deg, var(--bg) 0 34%, color-mix(in srgb, var(--bg) 40%, transparent) 56%, transparent 74%), var(--plate) right center / cover no-repeat, var(--bg); }
-  :root[data-theme="dark"] .md-plate { background: linear-gradient(90deg, var(--bg) 0 34%, color-mix(in srgb, var(--bg) 45%, transparent) 58%, transparent 78%), var(--plate-d) right center / cover no-repeat, var(--bg); } }
-@media (min-width: 900px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .md-plate { background: linear-gradient(90deg, var(--bg) 0 34%, color-mix(in srgb, var(--bg) 45%, transparent) 58%, transparent 78%), var(--plate-d) right center / cover no-repeat, var(--bg); } }
-/* Nutrition's own plate */
-.view-head.band-nut { background-color: var(--bg); background-image: linear-gradient(90deg, var(--bg) 0 34%, color-mix(in srgb, var(--bg) 45%, transparent) 56%, transparent 74%), url("assets/field/plate-nutrition-1440.webp"); background-size: auto, cover; background-position: 0 0, right center; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .view-head.band-nut { background-image: linear-gradient(90deg, var(--bg) 0 36%, color-mix(in srgb, var(--bg) 50%, transparent) 58%, transparent 78%), url("assets/field/plate-nutrition-dark-1440.webp"); } }
-:root[data-theme="dark"] .view-head.band-nut { background-image: linear-gradient(90deg, var(--bg) 0 36%, color-mix(in srgb, var(--bg) 50%, transparent) 58%, transparent 78%), url("assets/field/plate-nutrition-dark-1440.webp"); }
-/* phones: the purpose-made strips (subject whole in the right 40%) */
-@media (max-width: 899px) {
-  .view-head.band-week { background-image: url("assets/field/ember-dusk-768.webp") !important; background-size: cover !important; background-position: right center !important; }
-  .view-head.band-rt { background-image: url("assets/field/strip-routines.webp") !important; } .view-head.band-lib { background-image: url("assets/field/strip-library.webp") !important; }
-  .view-head.band-prod { background-image: url("assets/field/strip-products.webp") !important; } .view-head.band-guide { background-image: url("assets/field/strip-guide.webp") !important; }
-  .view-head.band-nut { background-image: url("assets/field/plate-nutrition-768.webp") !important; }
-  .view-head.band-rt, .view-head.band-lib, .view-head.band-prod, .view-head.band-guide, .view-head.band-nut { background-size: auto 100px !important; background-position: right top !important; }
-}
-@media (max-width: 899px) and (max-height: 700px) { .view-head.band-rt, .view-head.band-lib, .view-head.band-prod, .view-head.band-guide, .view-head.band-nut { background-size: auto 56px !important; } }
+@media (min-width: 900px) { .md-plate { min-height: 180px; padding: 24px 24px 20px; border-radius: var(--r); border: 1px solid var(--hair); background: linear-gradient(90deg, var(--bg) 0 38%, color-mix(in srgb, var(--bg) 40%, transparent) 58%, transparent 76%), var(--plate) right center / cover no-repeat, var(--bg); }
+  :root[data-theme="dark"] .md-plate { background: linear-gradient(90deg, var(--bg) 0 38%, color-mix(in srgb, var(--bg) 45%, transparent) 60%, transparent 80%), var(--plate-d) right center / cover no-repeat, var(--bg); } }
+@media (min-width: 900px) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .md-plate { background: linear-gradient(90deg, var(--bg) 0 38%, color-mix(in srgb, var(--bg) 45%, transparent) 60%, transparent 80%), var(--plate-d) right center / cover no-repeat, var(--bg); } }
+@media (prefers-contrast: more) { .md-plate { background: var(--bg) !important; } }
+/* short phones: the masthead and the top bar give their height to the week */
+@media (max-width: 899px) and (max-height: 700px) { .topbar { padding-block: calc(4px + env(safe-area-inset-top, 0px)) 4px; margin-bottom: 10px; } .view-head.band-week { padding: 8px 14px; } .view-head.band-week h1 { font-size: 1.625rem; } #v-week { gap: 10px; } }
+.sheet .opt-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; justify-items: start; text-align: left; } .sheet .opt-row > span:not(.li):last-child { justify-self: end; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.dr-main small .pm { margin-right: 8px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 /* == Hubs, Daily and the docs (Nov 2026; the owner: switch hubs by where the information came from, a Daily filter, every OP doc referenced).
    The source colour key is gone: html.plain is always on, so panels are plain paper; only Claude's suggestions keep a word. == */
 :root { --daily: #8A5A12; --daily-soft: color-mix(in srgb, var(--sun) 16%, var(--surface)); }
@@ -1442,7 +1571,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
 
 <a class="skip" href="#main">Skip to content</a>
 <nav class="rail" aria-label="Sections">
-  <div class="brand"><img class="mark" src="assets/field/app-icon-64.png" width="36" height="36" alt=""><span>PRIMAL<small>HEALTH HUB</small></span></div>
+  <div class="brand" translate="no"><img class="mark" src="assets/field/app-icon-64.png" width="36" height="36" alt=""><span>RAW PRIMAL<small>Health hub</small></span></div>
   <button class="findbtn" data-find="1"><svg class="gl s" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg>Find anything<kbd>/</kbd></button>
   <div class="nav" id="nav">
     <a href="#week" data-nav="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v13H4zM4 10.5h16M8 4v4M16 4v4"/></svg>Week</a>
@@ -1456,7 +1585,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   <div class="rail-foot"><div class="rail-save"><span>Saved on this device</span><button data-manage="1">My edits</button></div></div>
 </nav>
 <div class="page"><div class="wrap">
-  <div class="topbar"><div><div class="brand" translate="no"><img class="mark" src="assets/field/app-icon-64.png" width="26" height="26" alt="">PRIMAL</div></div><button class="findbtn" data-find="1"><svg class="gl s" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg>Find</button></div>
+  <div class="topbar"><div><div class="brand" translate="no"><img class="mark" src="assets/field/app-icon-64.png" width="26" height="26" alt="">RAW PRIMAL</div></div><button class="findbtn" data-find="1"><svg class="gl s" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg>Find</button></div>
   <main id="main" tabindex="-1">
     <section class="view" id="v-today"></section><section class="view" id="v-week" hidden></section><section class="view" id="v-compare" hidden></section><section class="view" id="v-guide" hidden></section><section class="view" id="v-library" hidden></section>
     <section class="view" id="v-routines" hidden></section><section class="view" id="v-nutrition" hidden></section>
@@ -1516,7 +1645,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   const hubName = (h) => (HUBD[h] ? HUBD[h][0] : SRC[h] ? SRC[h].n : HUBW[h] || String(h).replace(/^x:/, ""));
   const hubOf = () => { const h = S.ui.hub || ""; return hubList().indexOf(h) > -1 ? h : ""; };
   const inHub = (v, who, h) => { h = h === undefined ? hubOf() : h; if (!h) return true; const k = srcOf(v); if (h === "op") return k === "op" || k === "both" || k === "ai"; if (h === "me") return k === "me" || k === "both"; return k === h || skey(v, who) === h; };
-  const hubBar = (cls) => `<div class="hubs ${cls || ""}" role="group" aria-label="Hub: whose information Routines, Library and Products show">${hubList().map((h) => `<button data-hub="${esc(h)}" aria-pressed="${hubOf() === h}">${li(HUBD[h] ? HUBD[h][2] : "notebook")}<span>${esc(hubName(h))}</span></button>`).join("")}</div>`;
+  const hubBar = (cls) => `<div class="hubs ${cls || ""}" role="group" aria-label="Hub: whose information Routines, Library and Products show">${/hubctl/.test(cls || "") ? '<span class="hub-l" aria-hidden="true">Hub</span>' : ""}${hubList().map((h) => `<button data-hub="${esc(h)}" aria-pressed="${hubOf() === h}">${li(HUBD[h] ? HUBD[h][2] : "notebook")}<span>${esc(hubName(h))}</span></button>`).join("")}</div>`;
   /* -- the docs (data/docindex.js; the text, data/docs-text.js, is private and loads when first needed) -- */
   const DOCS = P.docs || [], DSEC = {}; DOCS.forEach((d) => d.secs.forEach((x, i) => (DSEC[x.id] = Object.assign({ doc: d, i }, x))));
   const GENERIC = /^(routine|importance|introduction|the protocol|release routine|zygotape|sleep|training|daily routine)$/i;
@@ -1837,7 +1966,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
     $("#v-guide").innerHTML = `<header class="view-head band band-guide"><div><h1>Guide</h1><p class="lede">When, how often and in what order each routine fits. Each line says whether it comes from the OP docs or is a suggestion where they say nothing. Your week only changes when you choose Apply.</p></div><div class="head-side">${undoBar()}</div></header>
       <div class="wtool">${subnav("week", "guide")}${lensBar(null, 1)}</div>
       <section class="gsum"><p><b>${tot ? `${tot} ${tot === 1 ? "suggestion" : "suggestions"} for this week.` : "Your week matches the guide."}</b> You plan about ${hm(rv.perDay)} a day now. At every suggested frequency it would be about ${hm(rv.perDayTarget)}.</p>
-        <p class="small muted"><span class="src op dot"></span> from the OP docs <span class="src ai dot"></span> suggested where the docs are silent. Fixes for a specific problem only count once you have put them in your week.</p>
+        <p class="small muted">Lines from the OP docs quote them; Claude's suggestions, where the docs are silent, say Suggested. Fixes for a specific problem only count once you have put them in your week.</p>
         <p class="gbud"><label>Daily time budget <input type="number" id="gBudget" name="budget" min="0" max="1440" step="5" inputmode="numeric" autocomplete="off" value="${+S.ui.budget || ""}" placeholder="none"> min</label><span class="small muted">${S.ui.budget ? `${ORDER.filter((d) => dayMin(d) > S.ui.budget).length} of 7 days are over it now. Previews flag days that would go over.` : "Optional. Previews flag days that would go over it; nothing is blocked."}</span></p></section>
       <div class="gcards">
         ${card("Order within each part of the day", "Wake the body, release, then tongue and face work, then posture; warm up before lifting and release after it; breathe down last.", order.length ? '<button class="btn sm" data-gapply="order" data-gsel="all">Order every day…</button>' : "", order.map(([x, i]) => row(`${DAYN[x.d]} ${SLOTW[x.k]}: ${x.want.map(nm).join(", then ")}`, "", "op", `<button class="btn ghost sm" data-gapply="order" data-gsel="${i}">Apply…</button>`)))}
@@ -1871,7 +2000,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
     const spread = cv.spread.map((x, i) => `<li><div><b>${esc(byId[x.rid].name)}: ${DAYN[x.d]} → ${DAYN[x.to]}</b><small>${srcTag("ai", true)}${esc(AREA[x.a].n)} is worked by ${rows.find((r) => r.a === x.a).per[ORDER.indexOf(x.d)]} routines on ${DAYN[x.d]} and none on ${DAYN[x.to]}. ${DAYN[x.to]} also gains ${aList(x.gain)}${x.lose.length ? `; ${DAYN[x.d]} loses its only ${aList(x.lose)} work` : ""}. Same part of the day.</small></div><button class="btn ghost sm" data-amove="${i}">Move to ${DAYN[x.to].slice(0, 3)}</button></li>`);
     const twice = {}; cv.twice.forEach((x) => (twice[x.d] = (twice[x.d] || []).concat([x])));
     $("#cmpBody").innerHTML = `<section class="gsum"><p><b>${under.length ? `${under.length} ${under.length === 1 ? "area gets" : "areas get"} fewer days than its weighting` : "Every area gets at least the days its weighting asks for"}${over.length ? `; ${over.length} get more than it asks` : ""}.</b> ${cv.spread.length ? `${cv.spread.length} ${cv.spread.length === 1 ? "move" : "moves"} would spread doubled-up work onto days that have none.` : "Nothing doubled up can move to a day that lacks it."}</p>
-        <p class="small muted">The weighting is how many days a week an area should get. It starts from the OP docs (<span class="src op dot"></span>) or is suggested where they give no number (<span class="src ai dot"></span>); one you set shows <span class="src me dot"></span>. Which areas a routine works is my reading of its exercise names, so correct any of it in the routine's panel.</p></section>
+        <p class="small muted">The weighting is how many days a week an area should get. It starts from the OP docs, or says Suggested where they give no number; you can set your own. Which areas a routine works is my reading of its exercise names, so correct any of it in the routine's panel.</p></section>
       ${spread.length ? `<section class="gcard"><header><div><h3>Spread it out</h3><p>A routine on a day that already works its area, moved to the quietest day that does not. Strength, sprints, daily habits and anything the guide wants daily stay where they are.</p></div></header><ul class="glist">${spread.join("")}</ul></section>` : ""}
       <ul class="clist alist">${rows.map((r) => { const a = AREA[r.a], ws = aw[r.a] != null ? "me" : P.areaWeight[r.a].src, ppl = who(r.a);
         return `<li class="arow st-${r.state}"><div class="cname"><b>${esc(a.n)}</b><small>${esc(a.does)}</small></div>
@@ -2079,24 +2208,23 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   const pill = (r) => `<button class="chip plain" data-go="${r.id}">${esc(r.name)}</button>`;
   function stripsHtml() {
     const favs = P.routines.filter((r) => S.fav[r.id]), rec = (S.recent || []).map((id) => byId[id]).filter(Boolean).slice(0, 5);
-    if (!favs.length && !rec.length) return `<p class="small muted favhint">${STAR}Star a routine to keep it at the top.</p>`;
-    return `${favs.length ? `<div><p class="label">Favourites</p><div class="chips" style="margin-top:6px">${favs.map(pill).join("")}</div></div>` : `<p class="small muted favhint">${STAR}Star a routine to keep it here.</p>`}${rec.length ? `<div><p class="label">Recently opened</p><div class="chips" style="margin-top:6px">${rec.map(pill).join("")}</div></div>` : ""}`;
+    if (!favs.length && !rec.length) return "";
+    return `${favs.length ? `<div><p class="label">Favourites</p><div class="chips" style="margin-top:6px">${favs.map(pill).join("")}</div></div>` : ""}${rec.length ? `<div><p class="label">Recently opened</p><div class="chips" style="margin-top:6px">${rec.map(pill).join("")}</div></div>` : ""}`;
   }
   function renderRoutines() {
     const ui = S.ui;
     $("#v-routines").innerHTML = `
       <header class="view-head band band-rt"><div><h1>Routines</h1><p class="lede">${P.routines.filter((r) => !isGym(r) && inHub(r.src, r.who)).length} routines, ${P.routines.filter((r) => isGym(r) && inHub(r.src, r.who)).length} gym sessions and ${dailyAll().filter((i) => inHub(i.src, i.who)).length} daily items, kept apart, and an illustrated library of ${P.library.length} exercises.</p></div><div class="head-side"><button class="btn ghost" data-add="routine">${gl(G.plus, "s")}Add a routine</button></div></header>
-      ${hubBar("only-m hub-m")}${subnav("routines", ui.rtab === "lib" ? "lib" : ui.rtab === "gym" ? "gym" : ui.rtab === "day" ? "day" : "routines")}${ui.rtab === "day" ? dailyHtml() : ui.rtab === "gym" ? '<p class="small muted">Strength, bone and tendon sessions, and every routine that needs gym equipment. They sit in the same week as your other routines.</p>' : ""}
-      ${ui.rtab === "day" ? "" : ui.rtab === "lib" ? libHtml() : `<div class="toolbar stick"><input class="search" id="rSearch" type="search" placeholder="Search routines and exercises" aria-label="Search routines and exercises" value="${esc(ui.rq || "")}">
-        <button class="btn ghost sm only-m" data-sheet="rcat">${gl(G.filter, "s")}Groups</button><span class="badge sage only-m" id="rcatLabel"></span></div>
-      <div class="chips only-d" role="group" aria-label="Filter by group"><button class="chip plain" data-cat="" aria-pressed="${!ui.rcat}">All</button>${P.cats.filter((c) => P.routines.some((r) => r.cat === c.id && rtIn(r))).map((c) => `<button class="chip" data-cat="${c.id}" aria-pressed="${ui.rcat === c.id}">${ic(c.icon, 26)}${esc(c.name)}</button>`).join("")}</div>
+      ${subnav("routines", ui.rtab === "lib" ? "lib" : ui.rtab === "gym" ? "gym" : ui.rtab === "day" ? "day" : "routines")}${ui.rtab === "day" ? `<div class="toolbar ftool">${hubBar("hubctl")}</div>` : ""}${ui.rtab === "day" ? dailyHtml() : ui.rtab === "gym" ? '<p class="small muted">Strength, bone and tendon sessions, and every routine that needs gym equipment. They sit in the same week as your other routines.</p>' : ""}
+      ${ui.rtab === "day" ? "" : ui.rtab === "lib" ? libHtml() : `<div class="toolbar ftool"><input class="search" id="rSearch" type="search" name="rsearch" autocomplete="off" placeholder="Search routines and exercises…" aria-label="Search routines and exercises" value="${esc(ui.rq || "")}">
+        <label class="gsel"><span class="sr">Group</span><select id="rGrp" name="rgrp"><option value="">All groups</option>${P.cats.filter((c) => P.routines.some((r) => r.cat === c.id && rtIn(r))).map((c) => `<option value="${c.id}"${ui.rcat === c.id ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>${hubBar("hubctl")}</div><p class="fsum" id="rSum"></p>
       <div id="rStrips" class="strip"></div><div id="rList" class="drstack"></div>`}`;
     if (ui.rtab === "lib") drawLib(); else if (ui.rtab !== "day") drawRoutines();
   }
   const LTYPES = [["", "All"], ["movement", "Start to finish"], ["static", "Held position"], ["reference", "Reference image"]];
   function libHtml() {
     const ui = S.ui;
-    return `<div class="toolbar stick"><input class="search" id="lSearch" type="search" placeholder="Search exercises, body areas, equipment" aria-label="Search the exercise library" value="${esc(ui.lq || "")}"></div>
+    return `<div class="toolbar stick"><input class="search" id="lSearch" type="search" name="lsearch" autocomplete="off" placeholder="Search exercises, body areas, equipment…" aria-label="Search the exercise library" value="${esc(ui.lq || "")}"></div>
       <div class="chips" role="group" aria-label="Filter by picture type">${LTYPES.map((t) => `<button class="chip plain" data-ltype="${t[0]}" aria-pressed="${(ui.ltype || "") === t[0]}">${t[1]}<b>${t[0] ? P.library.filter((x) => x.dep === t[0]).length : P.library.length}</b></button>`).join("")}</div>
       <p class="small muted" id="lCount"></p><div class="libgrid" id="lGrid"></div>`;
   }
@@ -2124,14 +2252,16 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   function drawRoutines() {
     const q = (S.ui.rq || "").trim().toLowerCase(), cat = S.ui.rcat || "";
     const hit = (r) => !q || (r.name + " " + r.when + " " + r.ex.map((e) => (typeof e === "string" ? e : normEx(e).n)).join(" ")).toLowerCase().indexOf(q) > -1;
-    $("#rcatLabel").textContent = cat ? catName(cat) : "All groups"; $("#rStrips").innerHTML = q ? "" : stripsHtml();
-    const row = (r) => { const key = "r:" + r.id, n = placed(r.id).length, th = routineThumbs(r).slice(0, 3);
-      return `<details class="rt" id="r-${r.id}" data-rt="${r.id}" name="dr" data-dr="${esc(key)}"${drOpen(key)}><summary><button class="star" data-fav="${r.id}" aria-pressed="${!!S.fav[r.id]}" aria-label="Favourite ${esc(r.name)}">${STAR}</button>
-          <div class="rt-main"><h3>${esc(r.name)}</h3><p>${[r.when, r.dur, n ? n + " a week" : "not in your week"].filter(Boolean).map(esc).join(" · ")}</p></div>${th.length ? `<span class="film" aria-hidden="true">${th.map((l) => pic(l)).join("")}</span>` : "<span></span>"}${srcTag(r.src, true, r.who)}${CARET}</summary>
+    $("#rStrips").innerHTML = q ? "" : stripsHtml();
+    const row = (r) => { const key = "r:" + r.id, n = placed(r.id).length, th = routineThumbs(r)[0], dur = String(r.dur || "").split(" · ")[0] || "No set length";
+      return `<details class="rt" id="r-${r.id}" data-rt="${r.id}" name="dr" data-dr="${esc(key)}"${drOpen(key)}><summary>${th ? `<span class="rt-pic" aria-hidden="true">${pic(th)}</span>` : `<span class="rt-pic none" aria-hidden="true"><span class="cdot" data-kind="${r.cat}"></span></span>`}
+          <div class="rt-main"><h3>${esc(r.name)}</h3><p>${esc(r.when || "")}</p></div><span class="rt-dur">${esc(dur)}</span><span class="rt-plan${n ? " on" : ""}">${n ? n + " a week" : "Not planned"}</span>${srcTag(r.src)}<button class="star" data-fav="${r.id}" aria-pressed="${!!S.fav[r.id]}" aria-label="Save ${esc(r.name)} to the top">${STAR}</button>${CARET}</summary>
           <div class="rt-body">${rtBadges(r)}<div class="row"><button class="btn sm" data-play="${r.id}">${gl(G.play, "s")}Follow along</button>${r.pacer ? `<button class="btn sm ghost" data-pacer="${r.pacer}">${r.pacer === "co2" ? "Open hold timer" : "Open breath pacer"}</button>` : ""}<button class="btn sm ghost" data-addweek="${r.id}">${gl(G.plus, "s")}Add to week</button><button class="btn sm ghost" data-expand="${r.id}">Show all steps</button></div>
             ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}<div class="card exlist">${r.ex.map((e) => exHtml(e, r.id)).join("")}</div>
             ${r.tips ? `<ul class="badges">${r.tips.map((t) => `<li class="badge wrapok">${esc(t)}</li>`).join("")}</ul>` : ""}${r.links ? r.links.map((l) => `<a class="linkbtn" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("") : ""}${eqHtml(r)}${footFor("r:" + r.id, r)}</div></details>`; };
-    const base = P.routines.filter((r) => rtIn(r) && hit(r) && (!cat || r.cat === cat)), rs = base.filter((r) => srcPass("r", r.src, r.who));
+    const base = P.routines.filter((r) => rtIn(r) && hit(r) && (!cat || r.cat === cat)), rs = base.filter((r) => srcPass("r", r.src, r.who)), all = P.routines.filter(rtIn).length;
+    const act = [hubOf() ? hubName(hubOf()) : "", cat ? catName(cat) : "", q ? `matching “${S.ui.rq.trim()}”` : ""].filter(Boolean), sm = $("#rSum");
+    if (sm) sm.innerHTML = act.length ? `<span>Showing ${rs.length} of ${all} in ${act.map(esc).join(", ")}</span>${cat || q ? '<button class="linkbtn" id="rClear">Clear filters</button>' : ""}${hubOf() ? '<button class="linkbtn" data-hub="">Show all hubs</button>' : ""}` : "";
     let html = srcCtl("r", base, true);
     if (sgOf("r")) html += bySrc(rs, (r) => r).map((g) => `<section class="cat"><div class="cat-head"><div style="flex:1"><h2>${srcHead(g[1])}<span class="badge">${g[2].length}</span></h2></div></div>${g[2].map(row).join("")}</section>`).join("");
     else P.cats.forEach((c) => { const l = rs.filter((r) => r.cat === c.id); if (l.length) html += `<section class="cat ${sb(c.src)}"><div class="cat-head">${ic(c.icon, 32)}<div style="flex:1"><h2>${esc(c.name)}<span class="badge">${l.length}</span></h2><p>${esc(c.blurb)}</p></div></div>${l.map(row).join("")}</section>`; });
@@ -2265,7 +2395,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   /* a food list, by group or (Group by source) by source */
   const foodLists = (gs, pre) => { const all = foodsOf(gs, pre), keep = all.filter((f) => srcPass("f", f.s.src, f.s.who));
     return srcCtl("f", all.map((f) => f.s), true) + (sgOf("f") ? bySrc(keep, (f) => f.s).map((b) => `<section class="fgroup ${sb(b[1].src, b[1].who)}"><div class="fg-head"><h3>${srcHead(b[1])}</h3><span class="badge">${b[2].length}</span></div><ul class="foods">${b[2].map((f) => foodTile(f.x, f.g.src, pre === "v")).join("")}</ul></section>`).join("") : gs.map((g, i) => foodGroup(g, i, pre)).join("")); };
-  const foodBar = (what, g) => `<div class="toolbar"><input class="search" id="nSearch" type="search" placeholder="Filter ${what}" aria-label="Filter ${what}"><button class="btn ghost sm" data-add="food" data-g="${g}">${gl(G.plus, "s")}Add a food</button></div><div class="empty" id="nNone" hidden>${ic("illus/wellbeing-research-magnifier", 64)}<b>No foods match</b>Clear the filter to see the whole list.</div>`;
+  const foodBar = (what, g) => `<div class="toolbar"><input class="search" id="nSearch" type="search" name="nsearch" autocomplete="off" placeholder="Filter ${what}…" aria-label="Filter ${what}"><button class="btn ghost sm" data-add="food" data-g="${g}">${gl(G.plus, "s")}Add a food</button></div><div class="empty" id="nNone" hidden>${ic("illus/wellbeing-research-magnifier", 64)}<b>No foods match</b>Clear the filter to see the whole list.</div>`;
   /* the Nutrition tabs this hub has something in */
   const ntAvail = () => NT.filter((t) => ({ approved: P.nutrition.approved.some((g) => inHub(g.src)) || userOf("food").some((a) => a.g[0] === "a" && inHub(a.src, a.who)), avoid: inHub("op") || userOf("food").some((a) => a.g[0] === "v" && inHub(a.src, a.who)), plate: true, timing: inHub("op"), recipes: P.nutrition.recipes.some((r) => inHub(r.src)), map: inHub("op") })[t[0]] !== false);
   const hb = (src, html) => (inHub(src) ? html : "");
@@ -2293,7 +2423,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
     const av = ntAvail(), cur = av.some((t) => t[0] === S.ui.nut) ? S.ui.nut : av[0][0], h = hubOf();
     $("#v-nutrition").innerHTML = `<div class="hero view-head band band-nut"><div><h1>Nutrition</h1><p class="lede">${h === "me" ? "Your own food notes: Approved Foods, the carb ranking and the day of eating." : h === "op" ? "What the OP docs say about food: what to eat and avoid, when, and where each nutrient comes from." : "Raw and rare animal foods, ripe fruit, honey. No seed oils. Your Approved Foods with the diet pages of OP 1 and OP 2."}</p></div>
         <img src="assets/primal-table.webp" width="1440" height="960" alt="Papaya, oranges, raw liver, eggs, raw milk, oysters, figs, pomegranate and berries on a table"></div>
-      ${hubBar("only-m hub-m")}${subnav("library", "nutrition")}<div class="chips" role="tablist" aria-label="Nutrition sections">${av.map((t) => `<button class="chip plain" role="tab" aria-selected="${t[0] === cur}" data-nut="${t[0]}">${ic(NTIC[t[0]], 22)}${t[1]}</button>`).join("")}</div><div class="panel" role="tabpanel" id="nutPanel">${nutPanel(cur)}</div>${h ? docRefsHtml("n:" + h, "In the docs") : docRefsHtml("n:op", "In the OP docs") + docRefsHtml("n:me", "In your Max doc")}`;
+      <div class="toolbar ftool">${subnav("library", "nutrition")}${hubBar("hubctl")}</div><div class="chips" role="tablist" aria-label="Nutrition sections">${av.map((t) => `<button class="chip plain" role="tab" aria-selected="${t[0] === cur}" data-nut="${t[0]}">${ic(NTIC[t[0]], 22)}${t[1]}</button>`).join("")}</div><div class="panel" role="tabpanel" id="nutPanel">${nutPanel(cur)}</div>${h ? docRefsHtml("n:" + h, "In the docs") : docRefsHtml("n:op", "In the OP docs") + docRefsHtml("n:me", "In your Max doc")}`;
   }
 
   /* ── products: library, wishlist, owned ── */
@@ -2341,17 +2471,17 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
       <div class="dr-act">${prodLink(p)}${on ? `<button class="btn sm ghost" data-own="${esc(p.n)}">Not owned</button>` : `<button class="btn sm ghost" data-wish="${esc(p.n)}" aria-pressed="${!!S.wish[p.n]}">${S.wish[p.n] ? gl(G.check, "s") + (tab === "wishlist" ? "Remove from wishlist" : "On wishlist") : "Add to wishlist"}</button>`}
         ${p.uid ? `<button class="linkbtn" data-add="product" data-id="${esc(p.uid)}">Edit</button>` : `<button class="linkbtn" data-ov="${esc(ref)}">${ovOf(ref).note ? "Edit note" : "Add a note"}</button><button class="star" data-fav="${esc(ref)}" aria-pressed="${!!S.fav[ref]}" aria-label="Save ${esc(p.n)}">${STAR}</button>`}</div>
       ${relBlock(ref)}<p class="dr-src">${srcTag(p.src, false, p.who)}${ovOf(ref).p != null ? `<span>Price ${money(+ovOf(ref).p)} recorded by you on ${stamp(ovOf(ref).t)}</span>` : ovOf(ref).t ? `<span class="badge gold">Edited by you · ${stamp(ovOf(ref).t)}</span>` : ""}</p>`;
-    return `<li class="slim ${sb(p.src, p.who)}"><details class="dr" name="dr" data-dr="${esc(key)}"${drOpen(key)}><summary>${pc ? ic(pc, 40) : `<span class="dr-ic" aria-hidden="true">${gl(G.kit)}</span>`}<span class="dr-main"><b>${esc(p.title || p.n)}</b><small><span class="only-m">${p.p ? money(p.p) + " · " : ""}</span>${esc(line)}</small></span><span class="dr-fact">${p.p ? money(p.p) : '<span class="muted">No price</span>'}</span>${srcTag(p.src, true, p.who)}${qa}${CARET}</summary><div class="dr-body">${body}</div></details></li>`;
+    return `<li class="slim ${sb(p.src, p.who)}"><details class="dr" name="dr" data-dr="${esc(key)}"${drOpen(key)}><summary>${pc ? ic(pc, 40) : `<span class="dr-ic" aria-hidden="true">${gl(G.kit)}</span>`}<span class="dr-main"><b>${esc(p.title || p.n)}</b><small>${p.p ? `<span class="only-m pm">${money(p.p)}</span>` : ""}${esc(line)}</small></span><span class="dr-fact">${p.p ? money(p.p) : '<span class="muted">No price</span>'}</span>${srcTag(p.src, true, p.who)}${qa}${CARET}</summary><div class="dr-body">${body}</div></details></li>`;
   }
   const prodLink = (p) => (p.u ? `<a class="linkbtn" href="${esc(p.u)}" target="_blank" rel="noopener">Open link<span class="sr"> for ${esc(p.n)}</span></a>` : "");
   function renderProducts() {
     const ui = S.ui, tab = ui.ptab || "library", o = owned(), nW = P.products.filter((p) => S.wish[p.n] && !o[p.n]).length, nO = P.products.filter((p) => o[p.n]).length;
     $("#v-products").innerHTML = `<header class="view-head band band-prod"><div><h1>Products</h1><p class="lede">${hubOf() === "me" ? "The products from your Max doc and your own notes." : hubOf() === "op" ? "The products the OP docs name." : "The full library from the OP docs and your Max doc."} Add what you plan to buy to the wishlist; mark what you have as owned.</p></div><div class="head-side"><button class="btn ghost" data-add="product">${gl(G.plus, "s")}Add a product</button></div></header>
-      ${hubBar("only-m hub-m")}<div class="tabs" role="tablist" aria-label="Product lists">${[["library", "Library", P.products.filter((p) => inHub(p.src, p.who)).length], ["wishlist", "Wishlist", nW], ["owned", "Owned", nO]].map((t) => `<button role="tab" aria-selected="${tab === t[0]}" data-ptab="${t[0]}">${t[1]}<span class="badge">${t[2]}</span></button>`).join("")}</div>
-      ${tab === "library" ? `<div class="toolbar stick"><input class="search" id="pSearch" type="search" name="psearch" autocomplete="off" placeholder="Search products…" aria-label="Search products" value="${esc(ui.pq || "")}"><button class="btn ghost sm" id="pFilt" aria-expanded="${!!ui.pfo}" aria-controls="pFP">${gl(G.filter, "s")}Filters${(ui.pg ? 1 : 0) + (sfOf("p") ? 1 : 0) + (sgOf("p") ? 1 : 0) ? `<span class="badge sage">${(ui.pg ? 1 : 0) + (sfOf("p") ? 1 : 0) + (sgOf("p") ? 1 : 0)}</span>` : ""}</button></div>
-        <div class="lfilters" id="pFP"${ui.pfo ? "" : " hidden"}><div class="chips" role="group" aria-label="Filter by type"><button class="chip plain" data-pg="" aria-pressed="${!ui.pg}">All types</button>${P.productGroups.map((g) => `<button class="chip plain" data-pg="${g[0]}" aria-pressed="${ui.pg === g[0]}">${esc(g[1])}</button>`).join("")}</div><div id="pSrc"></div></div>
-        <p class="fsum" id="pSum"></p>` : ""}
-      <div id="pList" class="drstack"></div>${tab === "library" ? (hubOf() ? docRefsHtml("p:" + hubOf()) : docRefsHtml("p:op", "In the OP docs") + docRefsHtml("p:me", "In your Max doc")) : ""}`;
+      <div class="tabs" role="tablist" aria-label="Product lists">${[["library", "Library", P.products.filter((p) => inHub(p.src, p.who)).length], ["wishlist", "Wishlist", nW], ["owned", "Owned", nO]].map((t) => `<button role="tab" aria-selected="${tab === t[0]}" data-ptab="${t[0]}">${t[1]}<span class="badge">${t[2]}</span></button>`).join("")}</div>
+      ${tab === "library" ? `<div class="toolbar ftool"><input class="search" id="pSearch" type="search" name="psearch" autocomplete="off" placeholder="Search products…" aria-label="Search products" value="${esc(ui.pq || "")}">
+        <label class="gsel lgsel"><span class="sr">Product type</span><select id="pGrp" name="pgrp"><option value="">All types</option>${P.productGroups.map((g) => `<option value="${g[0]}"${ui.pg === g[0] ? " selected" : ""}>${esc(g[1])}</option>`).join("")}</select></label>${hubBar("hubctl")}</div>
+        <div class="llayout plib"><nav class="lindex" aria-label="Product types">${(() => { const hp = P.products.filter((p) => inHub(p.src, p.who)); return `<button data-pg="" aria-pressed="${!ui.pg}"><span>All types</span><b>${hp.length}</b></button>` + P.productGroups.map((g) => { const n = hp.filter((p) => p.g === g[0]).length; return n ? `<button data-pg="${g[0]}" aria-pressed="${ui.pg === g[0]}">${PGART[g[0]] ? ic(PGART[g[0]], 28) : ""}<span>${esc(g[1])}</span><b>${n}</b></button>` : ""; }).join(""); })()}</nav>
+        <div class="plist"><p class="fsum" id="pSum"></p><div id="pList" class="drstack"></div></div></div>` : '<div id="pList" class="drstack"></div>'}${tab === "library" ? (hubOf() ? docRefsHtml("p:" + hubOf()) : docRefsHtml("p:op", "In the OP docs") + docRefsHtml("p:me", "In your Max doc")) : ""}`;
     drawProducts();
   }
   function drawProducts() {
@@ -2361,11 +2491,10 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
     if (tab === "library") {
       const base = P.products.filter((p) => (!ui.pg || p.g === ui.pg) && hit(p)), ps = base.filter((p) => srcPass("p", p.src, p.who));
       const sc = $("#pSrc"); if (sc) sc.innerHTML = srcCtl("p", base, true);
-      const act = [ui.pg ? groupName(ui.pg) : "", sfOf("p") ? sname(sfOf("p").split(":")[0] === "x" ? "x" : sfOf("p"), sfOf("p").split(":")[1]) : "", sgOf("p") ? "grouped by source" : ""].filter(Boolean), sm = $("#pSum");
-      if (sm) sm.innerHTML = act.length ? `Showing ${ps.length} of ${P.products.filter((p) => inHub(p.src, p.who)).length}: ${act.map(esc).join(" · ")} <button class="linkbtn" id="pClear">Clear filters</button>` : "";
+      const act = [hubOf() ? hubName(hubOf()) : "", ui.pg ? groupName(ui.pg) : "", q ? `matching “${ui.pq.trim()}”` : ""].filter(Boolean), sm = $("#pSum");
+      if (sm) sm.innerHTML = act.length ? `<span>Showing ${ps.length} of ${P.products.length} in ${act.map(esc).join(", ")}</span>${ui.pg || q ? '<button class="linkbtn" id="pClear">Clear filters</button>' : ""}${hubOf() ? '<button class="linkbtn" data-hub="">Show all hubs</button>' : ""}` : "";
       if (sgOf("p")) html += bySrc(ps, (p) => p).map((g) => drList(srcHead(g[1]), "", rows(g[2], "library"), g[2].length)).join("");
       else {
-        if (!q && !ui.pg && ps.length) html += `<nav class="pshelf" aria-label="Jump to a group">${P.productGroups.map((g) => { const n = ps.filter((p) => p.g === g[0]).length; return n ? `<button class="pshelf-i" data-anchor="pg-${g[0]}">${PGART[g[0]] ? ic(PGART[g[0]], 56) : ""}<b>${esc(g[1])}</b><small>${n}</small></button>` : ""; }).join("")}</nav>`;
         P.productGroups.forEach((g) => { const l = ps.filter((p) => p.g === g[0]); if (l.length) html += drList(esc(g[1]), PGART[g[0]] ? ic(PGART[g[0]], 36) : "", rows(l, "library"), l.length).replace('<section class="drg">', `<section class="drg" id="pg-${g[0]}">`); });
       }
       if (!ps.length) html += `<div class="empty"><img class="ic st-art" src="assets/field/state-no-results.webp" width="72" height="72" alt="" loading="lazy" decoding="async"><p>No product matches that search.</p><button class="btn sm ghost" id="pClear">Clear search and filter</button></div>`;
@@ -2408,7 +2537,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   }
   function openFind() {
     if ($("#find").hidden) lastFocus = document.activeElement;
-    $("#find").innerHTML = `<div class="findpanel" role="dialog" aria-modal="true" aria-label="Find anything"><header><input class="search" id="fInput" type="search" placeholder="Find a routine, exercise, food, product, topic…" aria-label="Find anything" autocomplete="off"><button class="btn ghost sm" id="findClose">Close</button></header><div class="chips" id="fFilt" role="group" aria-label="Filter by type"></div><div class="findres" id="fRes"></div></div>`;
+    $("#find").innerHTML = `<div class="findpanel" role="dialog" aria-modal="true" aria-label="Find anything"><header><input class="search" id="fInput" type="search" name="find" placeholder="Find a routine, exercise, food, product, topic…" aria-label="Find anything" autocomplete="off"><button class="btn ghost sm" id="findClose">Close</button></header><div class="chips" id="fFilt" role="group" aria-label="Filter by type"></div><div class="findres" id="fRes"></div></div>`;
     $("#find").hidden = false; document.body.style.overflow = "hidden"; $("#fInput").value = S.ui.fq || ""; drawFind(S.ui.fq || "", true); $("#fInput").focus(); $("#fInput").select();
     if (!P.docText) loadDocs().then((ok) => { if (ok && !$("#find").hidden) drawFind($("#fInput").value, true); });
   }
@@ -2577,9 +2706,9 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
     const ui = S.ui, tags = {}, sort = ui.lsort || "group", nf = libFilters(); topicsAll().forEach((x) => tagsOf("t:" + x[0].id, x[0]).forEach((g) => (tags[g] = 1))); if (ui.ltag && !tags[ui.ltag]) ui.ltag = "";
     const grp = LGRP().some((g) => g[0] === ui.lgrp) ? ui.lgrp : "";
     $("#v-library").innerHTML = `<header class="view-head band band-lib"><div><h1>Library</h1><p class="lede only-d">${hubOf() === "me" ? "Your own notes: nutrition, the Max doc and what you add." : hubOf() === "op" ? "What the OP docs say to do, what to cut and the numbers worth knowing, with the docs themselves." : "What to do, what to cut and the numbers worth knowing, grouped by topic, with the docs themselves."}</p></div><div class="head-side"><button class="btn ghost sm" data-add="note">${li("note")}Quick note</button><button class="btn ghost sm" data-add="topic">${gl(G.plus, "s")}<span class="only-d">Add a topic</span><span class="only-m sr">Add a topic</span></button></div></header>
-      ${hubBar("only-m hub-m")}<div class="lbar">${subnav("library", "library")}<input class="search" id="libQ" type="search" name="libq" autocomplete="off" placeholder="Search topics and tags…" aria-label="Search topics and tags" value="${esc(ui.lq || "")}">
+      <div class="lbar">${subnav("library", "library")}<input class="search" id="libQ" type="search" name="libq" autocomplete="off" placeholder="Search topics and tags…" aria-label="Search topics and tags" value="${esc(ui.lq || "")}">
         <label class="lgsel"><span class="sr">Group</span><select id="libGrp" name="libgrp">${[["", "All groups"]].concat(LGRP()).map((g) => `<option value="${g[0]}"${grp === g[0] ? " selected" : ""}>${g[1]}</option>`).join("")}</select></label>
-        <button class="btn ghost sm" id="libFilt" aria-expanded="${!!ui.lfo}" aria-controls="libFP">${gl(G.filter, "s")}Filters${nf ? `<span class="badge sage">${nf}</span>` : ""}</button></div>
+        <button class="btn ghost sm" id="libFilt" aria-expanded="${!!ui.lfo}" aria-controls="libFP">${gl(G.filter, "s")}Filters${nf ? `<span class="badge sage">${nf}</span>` : ""}</button>${hubBar("hubctl")}</div>
       <div class="lfilters" id="libFP"${ui.lfo ? "" : " hidden"}>
         <div class="lf-row"><label class="field">Sort<select id="libSort" name="libsort">${[["group", "By group"], ["az", "A to Z"], ["mine", "Mine first"]].map((o) => `<option value="${o[0]}"${sort === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select></label>
           <div class="seg" role="group" aria-label="Layout"><button data-lview="list" aria-pressed="${ui.lview !== "cards"}">${li("compact-list")}Compact</button><button data-lview="cards" aria-pressed="${ui.lview === "cards"}">${li("cards-view")}Cards</button></div>
@@ -2822,7 +2951,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   function openMore() {
     sheetUp(`<button class="opt-row" data-saved="1">${li("saved")}Saved and collections<span>${Object.keys(S.fav || {}).length}</span></button><button class="opt-row" data-manage="1">${li("download")}My edits, backup and restore<span>${(S.adds || []).length + Object.keys(S.hide || {}).length}</span></button><button class="opt-row" data-find="1">${li("search")}Find anything</button><button class="opt-row" data-add="note">${li("sticky-note")}Quick note<span>to the Inbox</span></button>
       <h4>Open the hub on</h4><div class="seg" role="group" aria-label="Open the hub on">${[["week", "Week"], ["today", "Day"]].map((x) => `<button data-startview="${x[0]}" aria-pressed="${(S.ui.start || "week") === x[0]}">${x[1]}</button>`).join("")}</div>
-      <h4>Hub</h4><p class="small muted">Whose information Routines, Library and Products show. Your week stays the same.</p>${hubBar("sheet-hubs")}`, "More");
+      <h4>Hub</h4><p class="small muted">Whose information Routines, Library and Products show. Your week stays the same.</p>${hubBar("hubctl sheet-hubs")}`, "More");
   }
   function openSaved() {
     const row = (ref) => { const n = refName(ref), k = ref[0]; return n ? `<button class="opt-row" ${refAttr(ref)}>${esc(n)}<span>${k === "r" ? esc(catName((byId[ref.slice(2)] || {}).cat) || "Routine") : k === "t" ? "Topic" : k === "p" ? "Product" : k === "n" ? "Note" : k === "s" ? "Source document" : "Food"}</span></button>` : ""; };
@@ -2904,7 +3033,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
     Object.keys(byId).forEach((k) => delete byId[k]); P.routines.forEach((r) => (byId[r.id] = r));
     P.blocks.forEach((b) => { b.items = BASE.items[b.id].filter((i) => !hid("i:" + i.id)).concat(userOf("item").filter((a) => a.g === b.id && (!a.on || ORDER.map(occDate).indexOf(a.on) > -1)).map((a) => ({ id: a.id, uid: a.id, t: a.n, min: +a.min || 0, opt: a.opt === "1", src: a.src, who: a.who, u: a.u, on: a.on, d: a.on ? "Task from your note" : "", days: a.on ? [new Date(a.on + "T12:00").getDay()] : undefined }))); });
     P.extras = BASE.extras.filter((t) => !hid("t:" + t.id)).concat(userOf("topic").map((a) => ({ id: a.id, uid: a.id, name: a.n, icon: "book", intro: a.note || "", grp: a.g, src: a.src, who: a.who, groups: [{ h: "Notes", do: lines(a.steps), dont: lines(a.dont) }] })));
-    applyOv(); FIDX = null; const rh = $("#railHubs"); if (rh) rh.innerHTML = hubBar("rail-hubs");
+    applyOv(); FIDX = null;
   }
   let AD = null;
   function openAdd(k, id, preset) {
@@ -3089,6 +3218,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   document.addEventListener("keydown", (e) => { const tb = e.target.closest && e.target.closest(".itabs [role=tab]"); if (!tb || !/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)) return; const l = $$(".itabs [role=tab]"), i = l.indexOf(tb), n = e.key === "Home" ? 0 : e.key === "End" ? l.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + l.length) % l.length; e.preventDefault(); l[n].click(); });
   document.addEventListener("change", (e) => { if (e.target.dataset && e.target.dataset.gpday !== undefined && GP) { GP.acc[e.target.dataset.gpday] = e.target.checked ? 1 : 0; const n = GP.days.filter((d) => GP.acc[d]).length, b = $("#gpApply"); if (b) { b.textContent = n ? `Apply ${n === 1 ? "this day" : n + " days"}` : "Tick a day to apply"; b.disabled = !n; } return; }
     if (e.target.id === "gBudget") { const v = Math.max(0, Math.min(1440, Math.round(+e.target.value) || 0)); if (v) S.ui.budget = v; else delete S.ui.budget; save(); RENDER[current](); refocus("#gBudget"); say(v ? "Daily budget " + hm(v) : "No daily budget"); return; } });
+  document.addEventListener("change", (e) => { if (e.target.id === "rGrp") { S.ui.rcat = e.target.value; save(); drawRoutines(); return; } if (e.target.id === "pGrp") { S.ui.pg = e.target.value; save(); renderProducts(); refocus("#pGrp"); return; } });
   document.addEventListener("change", (e) => { if (e.target.dataset && e.target.dataset.aw) { const a = e.target.dataset.aw, v = +e.target.value; S.aw = S.aw || {}; if (v === P.areaWeight[a].days) delete S.aw[a]; else S.aw[a] = v; save(); renderCompare(); refocus(`[data-aw="${a}"]`); say(`${AREA[a].n}: ${v ? dayTxt(v) : "off"}`); return; } if (e.target.id === "cmpSort") { S.ui.cs = e.target.value; save(); renderCompare(); refocus("#cmpSort"); return; } if (e.target.dataset && e.target.dataset.csel) { const id = e.target.dataset.csel; CSEL = e.target.checked ? CSEL.concat([id]).slice(0, 3) : CSEL.filter((x) => x !== id); drawCompare(); refocus(`[data-csel="${id}"]`); return; } if (e.target.id === "libGrp") { S.ui.lgrp = e.target.value; save(); drawLibrary(); $$("[data-lgrp]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lgrp === S.ui.lgrp)); return; } if (e.target.id === "libSort") { S.ui.lsort = e.target.value; save(); renderLibrary(); refocus("#libSort"); return; } editChange(e.target); });
   document.addEventListener("submit", (e) => { if (e.target.id === "addForm") { e.preventDefault(); saveAdd(e.target); } if (e.target.id === "ovForm") { e.preventDefault(); saveOv(e.target); } if (e.target.id === "noteForm") { e.preventDefault(); saveNote(e.target); } if (e.target.id === "sdForm") { e.preventDefault(); saveSdoc(e.target); } });
   document.addEventListener("keydown", (e) => {
@@ -3104,9 +3234,10 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && dkey(new Date()) !== TK) route(true); });
 
   Object.keys(S.days).sort().slice(0, -90).forEach((k) => delete S.days[k]); Object.keys(S.weeks).sort().slice(0, -12).forEach((k) => delete S.weeks[k]);
-  function applyPlain() { document.documentElement.classList.add("plain"); const r = $("#railHubs"); if (r) r.innerHTML = hubBar("rail-hubs"); }
+  function applyPlain() { document.documentElement.classList.add("plain"); }
   S.adds = cleanAdds(S.adds); S.plan = cleanPlan(S.plan); S.core = S.core || {}; S.ov = cleanOv(S.ov); S.tags = cleanTags(S.tags); S.links = cleanLinks(S.links); S.cols = cleanCols(S.cols); S.hide = cleanHide(S.hide); S.freq = cleanFreq(S.freq); S.aw = cleanAw(S.aw); S.atag = cleanAtag(S.atag); S.log = cleanLog(S.log); S.sdocs = cleanSdocs(S.sdocs); S.pins = cleanPins(S.pins); { const i = ORDER.map(occDate).indexOf(S.ui.pdate); if (i > -1) S.ui.pd = ORDER[i]; else { delete S.ui.pd; delete S.ui.pdate; } } S.ui.de = false; if (S.ui.ct === "gym") { S.ui.lens = "gym"; S.ui.ct = "rt"; } applyAdds(); lastSlice = sliceOf(); HIST = [];
   [["icon", "32", "image/png"], ["icon", "192", "image/png"], ["apple-touch-icon", "180", ""]].forEach((x) => { if (document.head.querySelector(`link[rel="${x[0]}"][sizes="${x[1]}x${x[1]}"]`)) return; const l = document.createElement("link"); l.rel = x[0]; l.sizes = x[1] + "x" + x[1]; if (x[2]) l.type = x[2]; l.href = `assets/field/app-icon-${x[1]}.png`; document.head.appendChild(l); });
+  if (!document.head.querySelector('meta[name="theme-color"]')) [["light", "#0B2E1B"], ["dark", "#07140D"]].forEach((x) => { const m = document.createElement("meta"); m.name = "theme-color"; m.media = `(prefers-color-scheme: ${x[0]})`; m.content = x[1]; document.head.appendChild(m); });
   document.addEventListener("error", (e) => { const t = e.target; if (t && t.tagName === "IMG") t.style.visibility = "hidden"; }, true); /* a missing picture keeps its box, so nothing jumps */
   applyPlain(); route(true);
 })();
