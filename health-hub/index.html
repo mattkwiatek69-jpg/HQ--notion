@@ -94,7 +94,7 @@ img.ic { display: block; flex: none; object-fit: contain; }
 /* plain mode: same layout, no source colour */
 html.plain .sbox.sbox { border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
 html.plain .sbox.slim { box-shadow: none; } html.plain .sbox::before { display: none; }
-html.plain .src:not(.key .src) { display: none; } html.plain .key .src { opacity: .45; }
+html.plain .src:not(.key .src, .sugg) { display: none; } html.plain .key .src { opacity: .45; }
 html.plain .bullets.me li::before { background: var(--sel); transform: none; border-radius: 50%; }
 html.plain .kv.me dt::before, html.plain .portion.me b::before { display: none; }
 .srcswitch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .8125rem; font-weight: 600; color: inherit; }
@@ -1374,6 +1374,9 @@ body { background-color: var(--bg); background-image: none; }
 :is(h1, h2, h3) { text-wrap: balance; }
 :is(.lgroup, .drg, .cat, .tblock, section)[id] { scroll-margin-top: 16px; }
 .indocs li { max-width: 100%; min-width: 0; }
+/* the cheese ranking: a numbered row, not a disclosure (the order is the content) */
+.rank .dr-row { display: flex; align-items: center; gap: 12px; min-height: var(--row-h); padding: 8px 12px; }
+.rank .rk { font: 600 1.25rem/1 "Instrument Serif", serif; font-variant-numeric: tabular-nums; color: var(--ink); min-width: 1.25em; text-align: center; }
 /* 1. counts inside a sage selection read in forest on cream, in both themes */
 :is(.lindex button, .tabs [role="tab"], .chips .chip, .seg button, .subnav :is(a, button))[aria-pressed="true"] :is(.badge, b),
 .tabs [role="tab"][aria-selected="true"] .badge, .lindex button[aria-pressed="true"] b { background: var(--cream); color: var(--forest); }
@@ -1485,7 +1488,7 @@ body { background-color: var(--bg); background-image: none; }
 :root { --daily: #8A5A12; --daily-soft: color-mix(in srgb, var(--sun) 16%, var(--surface)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --daily: #F0B25A; --daily-soft: color-mix(in srgb, var(--sun) 14%, var(--surface)); } }
 :root[data-theme="dark"] { --daily: #F0B25A; --daily-soft: color-mix(in srgb, var(--sun) 14%, var(--surface)); }
-html.plain .src.sugg { display: inline-flex; } .src.sugg::before { content: none; } .src.sugg { font-size: .75rem; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+html.plain .src.sugg { display: inline-flex; } .src.sugg::before { content: none; } .src.sugg { margin-inline-end: 6px; font-size: .75rem; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
 html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
 /* the rail: Week above; the hub holds Routines, Library and Products under its switch */
 .hubzone { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; padding: 8px 6px 6px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--rail-ink) 18%, transparent); }
@@ -2382,7 +2385,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   const renderExtras = () => renderTopics("extras", P.extras, "ext", "Bonus extras", "Toxin avoidance, the allergy guide and the other side protocols.");
 
   /* ── nutrition ── */
-  const NT = [["approved", "Approved foods"], ["avoid", "Avoid"], ["plate", "Daily plate"], ["timing", "Timing & kitchen"], ["recipes", "Recipes"], ["map", "Nutrient map"]];
+  const NT = [["approved", "Approved foods"], ["avoid", "Avoid"], ["plate", "Daily plate"], ["timing", "Timing & kitchen"], ["recipes", "Recipes"], ["snacks", "Snacks"], ["cheese", "Cheese ranking"], ["terms", "Terms"], ["map", "Nutrient map"]];
   const ul = (a, src) => `<ul class="bullets${srcOf(src) === "me" ? " me" : ""}">${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`, kvw = (a) => `<dl class="kv wide">${a.map((r) => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>`;
   /* approved and avoid lists as picture tiles; a food with no picture gets its initial */
   const FOOD_IC = [[/chicken|turkey/, "chicken-turkey"], [/poultry/, "poultry"], [/olive oil/, "olive-oil"], [/papaya/, "papaya"], [/grapes?\b/, "grapes"], [/watermelon/, "watermelon"], [/pineapple/, "pineapple"], [/rice|potato/, "rice-potatoes"], [/cacao/, "cacao"], [/mushroom/, "button-mushrooms"], [/raisin/, "raisins"], [/pumpkin seed/, "pumpkin-seeds"], [/tamarind/, "tamarind"], [/maple/, "maple-syrup"], [/coconut/, "illus/foods-coconut"], [/tallow|lamb fat/, "amberjar"], [/milk|yogurt|cream/, "milk"], [/cheese/, "cheese"], [/egg/, "illus/foods-egg"], [/broth|gelatin|collagen/, "illus/foods-broth"], [/shellfish|oyster/, "oyster"], [/shrimp|prawn/, "shrimp"], [/mussel/, "mussel"], [/sardine|white fish|\bcod\b/, "sardines"], [/fish|salmon/, "illus/foods-salmon"], [/organ meat|liver|heart/, "liver"], [/marrow/, "marrow"], [/beef|lamb|bison|steak|ribeye/, "steak"], [/butter|ghee/, "illus/foods-butter"], [/orange|tangerine|mandarin/, "illus/foods-orange"], [/mango/, "illus/foods-mango"], [/pollen/, "honeycomb"], [/honey/, "illus/foods-honey"], [/cherr/, "illus/foods-cherries"], [/banana/, "illus/foods-banana"], [/\bdates?\b/, "illus/foods-dates"], [/avocado/, "illus/foods-avocado"], [/blueberr/, "illus/foods-blueberries"], [/pomegranate/, "pomegranate"], [/carrot/, "carrotsalad"], [/\bapples?\b/, "illus/foods-apple"], [/\bfigs?\b/, "fig"], [/kiwi/, "illus/foods-kiwi"], [/walnut/, "illus/foods-walnuts"], [/\bsalt\b/, "seasalt"], [/nettle|\btea\b/, "nettletea"], [/\bfruit\b/, "illus/foods-kiwi"]];
@@ -2397,7 +2400,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
     return srcCtl("f", all.map((f) => f.s), true) + (sgOf("f") ? bySrc(keep, (f) => f.s).map((b) => `<section class="fgroup ${sb(b[1].src, b[1].who)}"><div class="fg-head"><h3>${srcHead(b[1])}</h3><span class="badge">${b[2].length}</span></div><ul class="foods">${b[2].map((f) => foodTile(f.x, f.g.src, pre === "v")).join("")}</ul></section>`).join("") : gs.map((g, i) => foodGroup(g, i, pre)).join("")); };
   const foodBar = (what, g) => `<div class="toolbar"><input class="search" id="nSearch" type="search" name="nsearch" autocomplete="off" placeholder="Filter ${what}…" aria-label="Filter ${what}"><button class="btn ghost sm" data-add="food" data-g="${g}">${gl(G.plus, "s")}Add a food</button></div><div class="empty" id="nNone" hidden>${ic("illus/wellbeing-research-magnifier", 64)}<b>No foods match</b>Clear the filter to see the whole list.</div>`;
   /* the Nutrition tabs this hub has something in */
-  const ntAvail = () => NT.filter((t) => ({ approved: P.nutrition.approved.some((g) => inHub(g.src)) || userOf("food").some((a) => a.g[0] === "a" && inHub(a.src, a.who)), avoid: inHub("op") || userOf("food").some((a) => a.g[0] === "v" && inHub(a.src, a.who)), plate: true, timing: inHub("op"), recipes: P.nutrition.recipes.some((r) => inHub(r.src)), map: inHub("op") })[t[0]] !== false);
+  const ntAvail = () => NT.filter((t) => ({ approved: P.nutrition.approved.some((g) => inHub(g.src)) || userOf("food").some((a) => a.g[0] === "a" && inHub(a.src, a.who)), avoid: inHub("op") || userOf("food").some((a) => a.g[0] === "v" && inHub(a.src, a.who)), plate: true, timing: inHub("op"), recipes: P.nutrition.recipes.some((r) => inHub(r.src)), snacks: inHub("me"), cheese: inHub("me"), terms: inHub("me"), map: inHub("op") })[t[0]] !== false);
   const hb = (src, html) => (inHub(src) ? html : "");
   function nutPanel(id) {
     const N = P.nutrition;
@@ -2417,11 +2420,15 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
     if (id === "timing") return `<div class="status info">${gl(G.info)}<div><b>Source note.</b> The carrot salad is “empty stomach” on one page and “with a meal” on another, and its dressing is coconut oil in one place and EVOO in another.</div></div>
       <div class="cols"><div class="fg ${sb("op")}"><div class="fg-head">${ic("clock", 40)}<h3>When to eat what</h3></div>${kvw(N.timing)}</div><div class="fg ${sb("op")}"><div class="fg-head">${ic("butter", 40)}<h3>Kitchen rules</h3></div>${ul(N.kitchen)}</div></div>`;
     if (id === "recipes") return `<ul class="drs">${N.recipes.filter((r) => inHub(r.src)).map((r) => { const key = "n:" + r.name; return `<li class="slim ${sb(r.src)}"><details class="dr" name="dr" data-dr="${esc(key)}"${drOpen(key)}><summary><span class="dr-ic" aria-hidden="true">${gl(G.bowl)}</span><span class="dr-main"><b>${esc(r.name)}</b><small>${esc(r.when)} · ${r.items.length} ${r.items.length === 1 ? "line" : "lines"}</small></span>${srcTag(r.src, true)}${CARET}</summary><div class="dr-body">${ul(r.items, r.src)}<p class="dr-src">${srcTag(r.src)}</p></div></details></li>`; }).join("")}</ul>`;
+    /* the owner's Max — Info doc: snacks, cheeses, terms. Lines Claude wrote say Suggested */
+    if (id === "snacks") return `<ul class="drs">${N.snacks.map((r) => { const key = "n:" + r.n; return `<li class="slim ${sb("me")}"><details class="dr" name="dr" data-dr="${esc(key)}"${drOpen(key)}><summary>${ic(r.icon, 40)}<span class="dr-main"><b>${esc(r.n)}</b><small>${r.items.length} ${r.items.length === 1 ? "ingredient" : "ingredients"}${r.how ? " · " + esc(r.how) : ""}</small></span>${CARET}</summary><div class="dr-body">${ul(r.items, "me")}${r.how ? `<p>${esc(r.how)}</p>` : ""}</div></details></li>`; }).join("")}</ul>`;
+    if (id === "cheese") return `<p class="small muted">Every cheese here is named in your notes. ${srcTag("ai")} The order is Claude's reading of your rules: ${esc(N.cheeseRule)} Tell Claude your own order and it replaces this one.</p><ol class="drs rank">${N.cheeses.map((c, i) => `<li class="slim ${sb("me")}"><div class="dr-row">${ic("cheese", 40)}<span class="rk" aria-hidden="true">${i + 1}</span><span class="dr-main"><b>${esc(c.n)}</b><small>${esc(c.why)}</small></span></div></li>`).join("")}</ol>`;
+    if (id === "terms") return `<section class="fg ${sb("me")}"><div class="fg-head">${ic("scale", 40)}<h3>Food ratios</h3></div>${kvw(N.ratios)}</section><ul class="drs">${N.terms.map((t) => { const key = "n:" + t.n; return `<li class="slim ${sb("me")}"><details class="dr" name="dr" data-dr="${esc(key)}"${drOpen(key)}><summary>${ic("book", 40)}<span class="dr-main"><b>${esc(t.n)}</b><small>${esc(t.aka || t.me)}</small></span>${CARET}</summary><div class="dr-body"><p>${esc(t.me)}</p>${t.ai ? `<p>${srcTag("ai")} ${esc(t.ai)}</p>` : ""}</div></details></li>`; }).join("")}</ul>`;
     return `<div class="cols"><div class="fg ${sb("op")}"><div class="fg-head">${ic("pomegranate", 40)}<h3>Where each nutrient comes from</h3></div>${kvw(N.nutrients)}</div><div class="fg ${sb("op")}"><div class="fg-head">${ic("leaf", 40)}<h3>Supplements and herbs named in the docs</h3></div>${ul(N.supplements)}</div></div>`;
   }
   function renderNutrition() {
     const av = ntAvail(), cur = av.some((t) => t[0] === S.ui.nut) ? S.ui.nut : av[0][0], h = hubOf();
-    $("#v-nutrition").innerHTML = `<div class="hero view-head band band-nut"><div><h1>Nutrition</h1><p class="lede">${h === "me" ? "Your own food notes: Approved Foods, the carb ranking and the day of eating." : h === "op" ? "What the OP docs say about food: what to eat and avoid, when, and where each nutrient comes from." : "Raw and rare animal foods, ripe fruit, honey. No seed oils. Your Approved Foods with the diet pages of OP 1 and OP 2."}</p></div>
+    $("#v-nutrition").innerHTML = `<div class="hero view-head band band-nut"><div><h1>Nutrition</h1><p class="lede">${h === "me" ? "Your own food notes: Approved Foods, the carb ranking, the day of eating, snacks, the cheeses you rank and the terms behind the rules." : h === "op" ? "What the OP docs say about food: what to eat and avoid, when, and where each nutrient comes from." : "Raw and rare animal foods, ripe fruit, honey. No seed oils. Your Approved Foods with the diet pages of OP 1 and OP 2."}</p></div>
         <img src="assets/primal-table.webp" width="1440" height="960" alt="Papaya, oranges, raw liver, eggs, raw milk, oysters, figs, pomegranate and berries on a table"></div>
       <div class="toolbar ftool">${subnav("library", "nutrition")}${hubBar("hubctl")}</div><div class="chips" role="tablist" aria-label="Nutrition sections">${av.map((t) => `<button class="chip plain" role="tab" aria-selected="${t[0] === cur}" data-nut="${t[0]}">${ic(NTIC[t[0]], 22)}${t[1]}</button>`).join("")}</div><div class="panel" role="tabpanel" id="nutPanel">${nutPanel(cur)}</div>${h ? docRefsHtml("n:" + h, "In the docs") : docRefsHtml("n:op", "In the OP docs") + docRefsHtml("n:me", "In your Max doc")}`;
   }
@@ -2524,6 +2531,8 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
     const N = P.nutrition; N.approved.forEach((g) => g.items.filter((i) => !hid("f:" + i)).forEach((i) => add("Nutrition", i, g.h, g.src, ["nut", "approved"])));
     N.avoid.forEach((g) => g.items.filter((i) => !hid("f:" + i)).forEach((i) => add("Nutrition", i, "Avoid: " + g.h, "op", ["nut", "avoid"])));
     N.recipes.forEach((r) => add("Nutrition", r.name, "Recipe", "op", ["nut", "recipes"])); N.nutrients.forEach((r) => add("Nutrition", r[0], r[1], "op", ["nut", "map"]));
+    N.snacks.forEach((r) => add("Nutrition", r.n, "Snack", "me", ["nut", "snacks"])); N.cheeses.forEach((c, i) => add("Nutrition", c.n, "Cheese ranking: " + (i + 1), "me", ["nut", "cheese"]));
+    N.terms.forEach((t) => add("Nutrition", t.n, "Term: " + (t.aka || t.me), "me", ["nut", "terms"])); N.ratios.forEach((r) => add("Nutrition", r[0] + " " + r[1], "Food ratio", "me", ["nut", "terms"]));
     N.supplements.forEach((x) => add("Nutrition", x, "Supplements and herbs", "op", ["nut", "map"])); N.staples.forEach((r) => add("Nutrition", r[0], "Staple: " + r[1], "op", ["nut", "plate"]));
     N.timing.forEach((r) => add("Nutrition", r[1], "Timing: " + r[0], "op", ["nut", "timing"])); N.targets.forEach((r) => add("Nutrition", r[0] + ": " + r[1], "Daily target", "both", ["nut", "plate"]));
     P.products.forEach((x) => add("Products", x.title || x.n, x.note || "", x.src, ["prod", x.n]));
@@ -2654,7 +2663,7 @@ html.plain .sbox.s-ai:not(.slim)::after { content: "Suggested"; }
   /* ── library: nutrition plus every system and extra, grouped by topic.grp (data/meta.js). A new topic only needs a grp ── */
   const LGROUPS = [["move", "Movement & posture"], ["sleep", "Sleep & recovery"], ["energy", "Energy & hormones"], ["env", "Environment & personal care"], ["ref", "Reference"]];
   const art = (name, z) => (name && name.slice(0, 2) === "g:" ? `<span class="gdisc" style="--z:${z}px" aria-hidden="true">${(typeof PRIMAL_ICONS !== "undefined" && PRIMAL_ICONS[{ ban: "avoid", plate: "daily-plate", net: "nutrient-map" }[name.slice(2)]]) || gl(G[name.slice(2)])}</span>` : ic(name, z));
-  const NTIC = { approved: "field/nut-approved", avoid: "field/nut-avoid", plate: "field/nut-plate", timing: "field/nut-timing", recipes: "field/nut-recipes", map: "field/nut-map" };
+  const NTIC = { approved: "field/nut-approved", avoid: "field/nut-avoid", plate: "field/nut-plate", timing: "field/nut-timing", recipes: "field/nut-recipes", snacks: "fig", cheese: "cheese", terms: "illus/wellbeing-research-magnifier", map: "field/nut-map" };
   const topicsAll = () => P.systems.map((t) => [t, "sys"]).concat(P.extras.map((t) => [t, "ext"]));
   const LART = { move: "movement-posture", sleep: "sleep-recovery", energy: "energy-hormones", env: "environment-personal-care", ref: "reference" };
   /* chapter specimens (assets/field, from the Field Guide artwork): one per Library group, decorative beside the written name */

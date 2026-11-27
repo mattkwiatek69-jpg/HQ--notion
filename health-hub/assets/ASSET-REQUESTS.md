@@ -70,6 +70,16 @@ Attach `assets/field/` specimens (any two) as the style reference every time.
 | `nut-recipes.png` | a folded recipe card under a sprig of thyme (no legible writing) |
 | `nut-map.png` | a stone mortar and pestle with pumpkin seeds |
 
+### Nutrition shortcuts, wanted (Nov 2026): Snacks, Cheese ranking, Terms
+
+These three tabs use stand-in pictures until these exist (`fig`, `cheese`, the research magnifier). Same style and prompt frame as the six above; save as `field/nut-snacks.webp`, `field/nut-cheese.webp`, `field/nut-terms.webp` and change `NTIC` in `index.html`.
+
+| File | Object |
+|---|---|
+| `nut-snacks.png` | a halved fig and a small wedge of raw cheese on a slate, a drizzle of honey |
+| `nut-cheese.png` | a wheel of hard aged cheese with one wedge cut, on a wooden board |
+| `nut-terms.png` | a small leather-bound field notebook, closed, with a pencil (no legible writing) |
+
 ### Empty and finished states (5)
 
 | File | Object | Where |

@@ -281,6 +281,10 @@ const ok=(c,m)=>console.log((c?'PASS ':'FAIL ')+m);
     await q.goto(U+'#nutrition'); await q.waitForTimeout(250); await q.click('[data-nut="approved"]'); const allF=await q.$$eval('#nutPanel .food',e=>e.length); await q.click('.view:not([hidden]) .hubctl [data-hub="op"]'); const opF=await q.$$eval('#nutPanel .food',e=>e.length);
     ok(opF>0&&opF<allF,'foods follow the hub ('+opF+' of '+allF+' in the OP docs hub)'); await q.click('.view:not([hidden]) .hubctl [data-hub=""]');
     await q.click('[data-nut="recipes"]'); ok((await q.$$eval('#nutPanel details.dr',e=>e.length))>=3&&!(await q.$$eval('#nutPanel details.dr[open]',e=>e.length)),'recipes are compact rows');
+    { const tabs=()=>q.$$eval('[data-nut]',l=>l.map(x=>x.dataset.nut).join()); await q.click('.view:not([hidden]) .hubctl [data-hub="op"]'); await q.waitForTimeout(150); const o=await tabs(); await q.click('.view:not([hidden]) .hubctl [data-hub="me"]'); await q.waitForTimeout(150); const m=await tabs();
+      ok(!/snacks|cheese|terms/.test(o)&&/snacks,cheese,terms/.test(m),'Snacks, Cheese ranking and Terms are in the Mine hub only');
+      await q.click('[data-nut="cheese"]'); await q.waitForTimeout(100); ok(await q.isVisible('#nutPanel .src.sugg'),'the cheese order Claude wrote shows Suggested');
+      await q.click('.view:not([hidden]) .hubctl [data-hub=""]'); await q.waitForTimeout(150); }
     await q.goto(U+'#routines'); await q.waitForTimeout(250); const rh=await q.$$eval('#rList details.rt > summary',e=>e.map(x=>x.getBoundingClientRect().height)); ok(Math.max(...rh)<=72,'routine rows are one line (tallest '+Math.round(Math.max(...rh))+'px)');
     await q.screenshot({path:S+'/v16-routines.png'}); await q.context().close(); }
   { const q=await mk(390,844); await q.goto(U+'#products'); await q.waitForTimeout(300);
@@ -411,7 +415,7 @@ const ok=(c,m)=>console.log((c?'PASS ':'FAIL ')+m);
     await q.goto(U+'#products'); await q.waitForTimeout(300); ok((await bg('#v-products .view-head'))==='none','Products: a compact title on plain paper, no painted banner');
     await q.$$eval('.drg-h img',l=>Promise.all(l.map(i=>{i.loading='eager';return i.decode().catch(()=>{});}))); ok(await q.$$eval('.drg-h img',l=>l.length>=8&&l.every(i=>/field\/pg-/.test(i.src)&&i.naturalWidth>0)),'every product group shows its Set 2 specimen');
     await q.goto(U+'#library'); await q.waitForTimeout(300); ok((await bg('#v-library .view-head'))==='none',`Library: a compact title; its art is in the chapter index (${dark?'dark':'light'})`);
-    ok(await q.$$eval('.ncard img',l=>l.length===6&&l.every(i=>/field\/nut-/.test(i.src)&&i.naturalWidth>0)),'the six Nutrition cards show their Set 2 specimens');
+    ok(await q.$$eval('.ncard img',l=>l.length===9&&l.every(i=>i.naturalWidth>0)&&l.filter(i=>/field\/nut-/.test(i.src)).length===6),'the nine Nutrition cards show their pictures (six Set 2 specimens)');
     await q.goto(U+'#guide'); await q.waitForTimeout(300); ok((await bg('#v-guide .view-head'))==='none',`Guide: a compact title on plain paper (${dark?'dark':'light'})`);
     if(!dark){ ok(await loaded('.brand .mark')&&(await q.$$eval('link[rel=apple-touch-icon][sizes="180x180"], link[rel=icon][sizes="32x32"]',l=>l.length))===2,'the app icon is the brand mark and the page icon');
       await q.goto(U+'#library'); await q.waitForTimeout(200); await q.fill('#libQ','zzqqxx'); await q.waitForTimeout(400); ok(await loaded('#v-library .empty img[src*="state-no-results"]'),'no match shows the magnifier state');
